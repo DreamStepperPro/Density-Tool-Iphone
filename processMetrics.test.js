@@ -154,4 +154,30 @@ describe('Process Metrics Tests', () => {
         expect(localStorage.setItem).toHaveBeenCalledWith('dsi_session_context', JSON.stringify(window.sessionContext));
         expect(update).toHaveBeenCalled();
     });
+
+    test('saveProcessMetrics syncs via getDbRefStore() when dbRef_Store is not set and respects isOfflineMode', async () => {
+        global.document.getElementById.mockImplementation((id) => {
+            if (id === 'processMetricsModal') return mockModal;
+            if (id === 'pm-gross-yield') return { value: '88.5' };
+            return null;
+        });
+
+        window.dbRef_Store = undefined;
+        window.getDbRefStore = () => ({ path: 'stores/M1' });
+        window.isOfflineMode = false;
+
+        const { update } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js");
+        update.mockClear();
+
+        window.saveProcessMetrics();
+        expect(update).toHaveBeenCalledTimes(1);
+
+        update.mockClear();
+        window.isOfflineMode = true;
+        window.saveProcessMetrics();
+        expect(update).not.toHaveBeenCalled();
+
+        window.isOfflineMode = false;
+        window.dbRef_Store = {};
+    });
 });

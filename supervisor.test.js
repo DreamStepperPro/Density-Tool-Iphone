@@ -74,6 +74,23 @@ test("getAbsoluteLatest returns correct latest entry", async () => {
 
     const nullLatest = window.getAbsoluteLatest(null);
     expect(nullLatest).toBe(null);
+
+    // Firebase push-ID object ordering (oldest first in Object.values) must still return highest timestamp
+    const firebasePushObjectHistories = {
+        lunch_102: {
+            "-N_oldest": { timestamp: 1000, val: "oldest" },
+            "-N_middle": { timestamp: 2000, val: "middle" },
+            "-N_newest": { timestamp: 3000, val: "newest" }
+        },
+        bfast_39: {
+            "-N_bfast_old": { timestamp: 1500, val: "bfast_old" },
+            "-N_bfast_new": { timestamp: 2500, val: "bfast_new" }
+        }
+    };
+    const latestFromPushObj = window.getAbsoluteLatest(firebasePushObjectHistories);
+    expect(latestFromPushObj.entry.timestamp).toBe(3000);
+    expect(latestFromPushObj.entry.val).toBe("newest");
+    expect(latestFromPushObj.product).toBe("lunch");
 });
 
 test("getRecentChecks returns correct sorted array", async () => {

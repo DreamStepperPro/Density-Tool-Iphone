@@ -6,6 +6,7 @@
 
 import { getApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { escapeHTML } from "./utils.js";
 
 const db = getDatabase(getApp());
 
@@ -34,7 +35,7 @@ window.calcYield = function() {
             val = maxVal; el.value = maxVal;
             const msg = isBox ? `⚠️ Max box count is ${maxVal}` : `⚠️ Max weight is ${maxVal.toLocaleString()} lbs`;
             window.showAdminToast(msg);
-            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+            if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([100, 50, 100]);
         }
         return val || 0;
     };
@@ -102,17 +103,17 @@ window.loadYieldHistory = function() {
         list.innerHTML = arr.map(y => `
             <div class="yield-hist-card">
                 <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-                    <strong>${y.timeStr}</strong>
-                    <span style="font-size:0.7rem; opacity:0.6;">by ${y.operator}</span>
+                    <strong>${escapeHTML(y.timeStr)}</strong>
+                    <span style="font-size:0.7rem; opacity:0.6;">by ${escapeHTML(y.operator)}</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
-                    <span>In: ${y.input}lb</span>
-                    <span>Out: ${y.output}lb</span>
+                    <span>In: ${escapeHTML(y.input)}lb</span>
+                    <span>Out: ${escapeHTML(y.output)}lb</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; margin-top:6px; font-weight:bold;">
-                    <span style="color:var(--perfect);">F: ${y.fillet}</span>
-                    <span style="color:var(--warning);">N: ${y.nugget}</span>
-                    <span style="color:var(--danger);">T: ${y.trim}</span>
+                    <span style="color:var(--perfect);">F: ${escapeHTML(y.fillet)}</span>
+                    <span style="color:var(--warning);">N: ${escapeHTML(y.nugget)}</span>
+                    <span style="color:var(--danger);">T: ${escapeHTML(y.trim)}</span>
                 </div>
             </div>`).join('');
     });

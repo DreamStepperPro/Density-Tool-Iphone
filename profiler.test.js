@@ -112,4 +112,13 @@ describe('Profiler Logic and Math Tests', () => {
         expect(window.acceptPathSwap).toHaveBeenCalledWith(3);
         expect(document.getElementById('profilerModal').style.display).toBe('none');
     });
+
+    it('openProfiler delegates to openLaneProfiler and closes settings menu if open', () => {
+        window.toggleSettings = mock();
+        document.getElementById('settingsMenu').style.display = 'flex';
+        window.openProfiler(4);
+        expect(window.toggleSettings).toHaveBeenCalled();
+        expect(window.activeProfilerLane).toBe(4);
+        expect(document.getElementById('profilerModal').style.display).toBe('flex');
+    });
 });

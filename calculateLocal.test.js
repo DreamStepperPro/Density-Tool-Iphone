@@ -266,3 +266,33 @@ test("calculateLocal calculates predictive velocity and updates trend UI", () =>
 
     expect(trendMock.innerHTML).not.toBe('');
 });
+
+test("calculateLocal normalizes negative-zero (-0.000) to 0.000 and handles non-standard product aliases", () => {
+    const { storeRef } = setupCalculateLocal();
+    window.getConfig().product = "breakfast";
+    global.onValueCallbacks[storeRef]({
+        val: () => ({
+            target: "100",
+            lanes: [
+                { d: "-0.001", w: "100.05", disabled: false }
+            ]
+        })
+    });
+
+    const hiddenValMock = { value: '' };
+    const resTextMock = { innerText: '' };
+
+    global.document.getElementById.mockImplementation((id) => {
+        if (id === 'calcVal-1') return hiddenValMock;
+        if (id === 'resText-1') return resTextMock;
+        if (id === 'trend-1') return { innerText: '', style: {} };
+        if (id === 'card-1') return { classList: { add: mock(), remove: mock() }, style: {} };
+        if (id === 'resBox-1') return { classList: { add: mock(), remove: mock() }, style: {} };
+        return { innerText: '', value: '', classList: { add: mock(), remove: mock() }, style: {}, remove: mock(), innerHTML: '', appendChild: mock() };
+    });
+
+    window.calculateLocal();
+
+    expect(hiddenValMock.value).toBe("0.000");
+    expect(resTextMock.innerText).toBe("newDens 0.000");
+});

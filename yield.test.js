@@ -369,3 +369,36 @@ test("openYield and closeYield handle UI and unsub", async () => {
     window.closeYield();
     expect(elements.yieldModal.style.display).toBe("none");
 });
+
+test("loadYieldHistory sanitizes XSS payloads in operator and timeStr fields", async () => {
+    const elements = setupDocumentMock();
+    const { onValue } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js");
+    let capturedCb = null;
+    onValue.mockImplementationOnce((ref, cb) => {
+        capturedCb = cb;
+        return () => {};
+    });
+
+    await import("./yield.js?isolated=17");
+    window.loadYieldHistory();
+    expect(capturedCb).not.toBeNull();
+
+    capturedCb({
+        val: () => ({
+            "-N1": {
+                timestamp: 1000,
+                timeStr: "<img src=x onerror=alert(1)>",
+                operator: "<script>evil()</script>",
+                input: "100",
+                output: "97",
+                fillet: "50%",
+                nugget: "30%",
+                trim: "20%"
+            }
+        })
+    });
+
+    expect(elements.yieldHistoryList.innerHTML).not.toContain("<script>");
+    expect(elements.yieldHistoryList.innerHTML).not.toContain("<img src=x");
+    expect(elements.yieldHistoryList.innerHTML).toContain("&lt;script&gt;evil()&lt;/script&gt;");
+});

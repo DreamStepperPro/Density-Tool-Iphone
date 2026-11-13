@@ -171,3 +171,15 @@ test("openAdmin handles Firebase successful fetch (Supervisor Success)", async (
     expect(recentList.appendChild).toHaveBeenCalled();
     expect(unapprovedList.appendChild).toHaveBeenCalled();
 });
+
+test("startAdminRadar detaches previous listener before re-subscribing", async () => {
+    const { onValue } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js");
+    const mockUnsub = mock(() => {});
+    onValue.mockImplementationOnce(() => mockUnsub);
+
+    window.startAdminRadar();
+    expect(mockUnsub).not.toHaveBeenCalled();
+
+    window.startAdminRadar();
+    expect(mockUnsub).toHaveBeenCalledTimes(1);
+});

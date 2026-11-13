@@ -3,6 +3,14 @@ import { escapeHTML } from './utils.js';
 
 window.activeProfilerLane = 1;
 
+window.openProfiler = function(laneIndex) {
+    const settingsMenu = document.getElementById('settingsMenu');
+    if (settingsMenu && settingsMenu.style && settingsMenu.style.display === 'flex' && typeof window.toggleSettings === 'function') {
+        window.toggleSettings();
+    }
+    window.openLaneProfiler(laneIndex !== undefined ? laneIndex : (window.activeProfilerLane || 1));
+};
+
 window.openLaneProfiler = function(laneIndex) {
     window.activeProfilerLane = laneIndex;
     const modal = document.getElementById('profilerModal');
@@ -91,7 +99,8 @@ window.runDiagnostics = function() {
     for (let i = 0; i < 10; i++) {
         const el = document.getElementById('profilerInput' + i);
         if (el && el.value !== '') {
-            values.push(parseFloat(el.value));
+            const parsed = parseFloat(el.value);
+            if (!isNaN(parsed)) values.push(parsed);
         }
     }
 

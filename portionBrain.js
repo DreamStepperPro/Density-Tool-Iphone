@@ -3,7 +3,7 @@
 // Standalone mathematical and trajectory engine for lane portioning.
 // =====================================================================
 
-const FACTORS = { lunch: 0.01, bfast: 0.017 };
+const FACTORS = { lunch: 0.01, bfast: 0.017, breakfast: 0.017, nuggets_standard: 0.01, nuggets_rework_all: 0.01 };
 
 function calculateDensity(lane, currD, currW, diff, baseK, isSnipeLane, isSmart) {
     const config = (typeof window !== 'undefined' && typeof window.getConfig === 'function' ? window.getConfig() : null)
@@ -46,7 +46,8 @@ function calculateDensity(lane, currD, currW, diff, baseK, isSnipeLane, isSmart)
         rawNewD = currD + (diff * activeK);
     }
     // Rule 3: Product-specific safety brake — bfast allows wider swings
-    const maxStep = config.product === 'bfast' ? 0.100 : 0.080;
+    const prodLower = String(config.product || 'lunch').toLowerCase();
+    const maxStep = (prodLower === 'bfast' || prodLower === 'breakfast') ? 0.100 : 0.080;
     let stepDelta = rawNewD - currD;
     stepDelta = Math.max(-maxStep, Math.min(maxStep, stepDelta));
     let newD = currD + stepDelta;
@@ -166,7 +167,8 @@ function calculateLocal() {
 
     const activeFactors = (typeof window !== 'undefined' && window.FACTORS) || FACTORS;
     const target  = parseFloat(store.target);
-    const baseK   = activeFactors[config.product];
+    const prodLower = String(config.product || 'lunch').toLowerCase();
+    const baseK   = activeFactors[config.product] ?? ((prodLower === 'bfast' || prodLower === 'breakfast') ? 0.017 : 0.01);
     let weights = [], count = 0;
 
     for (let i = 1; i <= config.lanes; i++) {
@@ -192,9 +194,11 @@ function calculateLocal() {
             const isSmart = config.smart === 'on' || (config.smart === 'auto' && lane.smartActive) || isSnipeLane;
 
             let newD = calculateDensity(lane, currD, currW, diff, baseK, isSnipeLane, isSmart);
+            const normalizedD = Math.abs(newD) < 0.0005 ? 0 : newD;
+            const formattedD = normalizedD.toFixed(3);
 
-            hiddenVal.value = newD.toFixed(3);
-            resText.innerText = `${window.t('newDens')} ${newD.toFixed(3)}`;
+            hiddenVal.value = formattedD;
+            resText.innerText = `${window.t('newDens')} ${formattedD}`;
             resBox.classList.add('has-value');
 
             // Predictive Velocity Engine (3-point smoothed with Density Barrier)

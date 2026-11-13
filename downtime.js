@@ -220,7 +220,7 @@ window.swapSeverity = function(newSeverity) {
         currentActiveDowntimes = window.sandboxDowntimes[m];
         window.syncMatrixToCloud();
         window.cancelReEnable();
-        if (navigator.vibrate) navigator.vibrate([50, 50]);
+        if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([50, 50]);
         window.showAdminToast(`🧪 SANDBOX: Swapped to ${label}.`);
         return;
     }
@@ -229,7 +229,7 @@ window.swapSeverity = function(newSeverity) {
         .then(() => update(ref(db, `activeDowntimes/M${m}`), { [id]: newFaultData }))
         .then(() => {
             window.cancelReEnable();
-            if (navigator.vibrate) navigator.vibrate([50, 50]);
+            if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([50, 50]);
             window.showAdminToast(`🔄 Swapped to ${label}.`);
         })
         .catch(() => window.showAdminToast("❌ Network Error: Could not swap severity."));
@@ -255,12 +255,12 @@ window.confirmFault = function() {
         currentActiveDowntimes = window.sandboxDowntimes[m];
         window.syncMatrixToCloud();
         window.cancelFault();
-        if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([100, 50, 100]);
         window.showAdminToast(`🧪 SANDBOX: ${name} disabled.`);
         return;
     }
     update(ref(db, `activeDowntimes/M${m}`), { [id]: payload })
-        .then(() => { window.cancelFault(); if (navigator.vibrate) navigator.vibrate([100, 50, 100]); })
+        .then(() => { window.cancelFault(); if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([100, 50, 100]); })
         .catch(() => window.showAdminToast("❌ Network Error: Could not disable component."));
 };
 
@@ -278,7 +278,7 @@ window.confirmReEnable = function() {
         currentActiveDowntimes = window.sandboxDowntimes[m] || {};
         window.syncMatrixToCloud();
         window.cancelReEnable();
-        if (navigator.vibrate) navigator.vibrate([50, 50]);
+        if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([50, 50]);
         window.showAdminToast(`🧪 SANDBOX: Repaired. ${durationMins}m logged.`);
         return;
     }
@@ -296,7 +296,7 @@ window.confirmReEnable = function() {
         .then(() => {
             set(ref(db, `activeDowntimes/M${m}/${id}`), null);
             window.cancelReEnable();
-            if (navigator.vibrate) navigator.vibrate([50, 50]);
+            if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([50, 50]);
             window.showAdminToast(`✅ Repaired. Downtime: ${durationMins}m logged.`);
         })
         .catch(() => window.showAdminToast("❌ Network Error: Could not save log."));
@@ -461,10 +461,10 @@ window.checkStreamTestCompliance = function() {
     const activeWindow = STREAM_WINDOWS.find(w => totalMins >= w.start && totalMins < w.end);
     const banner     = document.getElementById('streamTestBanner');
     if (!banner) return;
-    if (activeWindow && !localStorage.getItem(getStreamKey(activeWindow.id))) {
+    if (activeWindow && !(typeof localStorage !== 'undefined' && localStorage.getItem(getStreamKey(activeWindow.id)))) {
         if (banner.style.display !== 'block') {
             banner.style.display = 'block';
-            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+            if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([200, 100, 200]);
         }
     } else {
         banner.style.display = 'none';
@@ -475,7 +475,7 @@ window.markStreamTestComplete = function() {
     const now        = new Date();
     const totalMins  = now.getHours() * 60 + now.getMinutes();
     const activeWindow = STREAM_WINDOWS.find(w => totalMins >= w.start && totalMins < w.end);
-    if (activeWindow) localStorage.setItem(getStreamKey(activeWindow.id), 'true');
+    if (activeWindow && typeof localStorage !== 'undefined') localStorage.setItem(getStreamKey(activeWindow.id), 'true');
     const banner = document.getElementById('streamTestBanner');
     if (banner) banner.style.display = 'none';
 };

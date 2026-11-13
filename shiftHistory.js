@@ -197,7 +197,8 @@ function saveToHistory() {
                 const parsedDens = parseFloat(activeDens);
                 let dStr = '--';
                 if (!isNaN(parsedDens)) {
-                    dStr = isNugget ? parsedDens.toFixed(1) : parsedDens.toFixed(3);
+                    const cleanDens = Math.abs(parsedDens) < 0.0005 ? 0 : parsedDens;
+                    dStr = isNugget ? cleanDens.toFixed(1) : cleanDens.toFixed(3);
                 } else if (activeDens) {
                     dStr = String(activeDens);
                 }
@@ -284,6 +285,10 @@ function performLocalWipe(isRemote = false) {
     const history = [];
     setHistoryList(history);
     resetAutoSaveState();
+    if (typeof window !== 'undefined' && window.weightDebounceTimers) {
+        Object.values(window.weightDebounceTimers).forEach(t => clearTimeout(t));
+        window.weightDebounceTimers = {};
+    }
     const dbRef_History = getDbRefHistory();
     if (!window.isOfflineMode && dbRef_History) set(dbRef_History, history).catch(e => console.warn(e));
     window.renderHistoryCards();
@@ -315,6 +320,11 @@ function listenForGlobalReset(machineKey) {
 function flushSmartLogic() {
     const config = getConfig();
     const store  = getStore();
+    resetAutoSaveState();
+    if (typeof window !== 'undefined' && window.weightDebounceTimers) {
+        Object.values(window.weightDebounceTimers).forEach(t => clearTimeout(t));
+        window.weightDebounceTimers = {};
+    }
     setHistoryList([]);
     window.renderHistoryCards();
     window.departmentSnipe = { active: false };

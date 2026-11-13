@@ -167,15 +167,19 @@ let appInitialized = false;
 window.isOfflineMode = false;
 
 window.applyUIScale = function(scaleValue) {
-    document.documentElement.style.setProperty('--app-scale', scaleValue);
-    document.documentElement.style.fontSize = (scaleValue * 16) + 'px';
+    if (typeof document !== 'undefined' && document.documentElement && document.documentElement.style) {
+        if (typeof document.documentElement.style.setProperty === 'function') {
+            document.documentElement.style.setProperty('--app-scale', scaleValue);
+        }
+        document.documentElement.style.fontSize = (scaleValue * 16) + 'px';
+    }
     const scalePercent = Math.round(scaleValue * 100) + '%';
     const scaleValueEl = document.getElementById('uiScaleValue');
     if (scaleValueEl) scaleValueEl.textContent = scalePercent;
     const scaleSlider = document.getElementById('uiScaleSlider');
     if (scaleSlider && scaleSlider.value !== scaleValue) scaleSlider.value = scaleValue;
 
-    localStorage.setItem('densityAppScale', scaleValue);
+    if (typeof localStorage !== 'undefined') localStorage.setItem('densityAppScale', scaleValue);
 };
 
 window.appLogs = [];
@@ -330,7 +334,7 @@ window.getCurrentShiftStartTime = getCurrentShiftStartTime;
 // INIT
 // =====================================================================
 window.initApp = function() {
-    const saved = localStorage.getItem('dsi_config_v11');
+    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('dsi_config_v11') : null;
     if (saved) Object.assign(config, JSON.parse(saved));
     if (!config.smart)     config.smart     = 'auto';
     if (!config.theme)     config.theme     = 'light';
@@ -339,7 +343,7 @@ window.initApp = function() {
     window.applyTheme();
     typeof window.applyTranslations === 'function' && window.applyTranslations();
 
-    const savedScale = localStorage.getItem('densityAppScale');
+    const savedScale = typeof localStorage !== 'undefined' ? localStorage.getItem('densityAppScale') : null;
     if (savedScale) {
         window.applyUIScale(parseFloat(savedScale));
     } else {
@@ -359,7 +363,7 @@ window.initApp = function() {
     const bsInput = document.getElementById('mainBeltSpeed');
     if (bsInput) bsInput.value = window.sessionContext[`M${config.currentMachine || 1}`]?.beltSpeed || '';
 
-    const hasSetup = localStorage.getItem('dsi_setup_done');
+    const hasSetup = typeof localStorage !== 'undefined' ? localStorage.getItem('dsi_setup_done') : null;
     if (!hasSetup) document.getElementById('setupWizard').style.display = 'flex';
     else window.routeUserByRole();
     setTimeout(() => {
@@ -485,7 +489,7 @@ window.startCloudSync = function() {
                 || oldSnipe.lane !== newSnipe.lane;
             if (isNewTarget) {
                 window.showAdminToast(`🚨 SMART-S OVERRIDE: Lane ${newSnipe.lane} Targeted.`);
-                if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
+                if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
             }
         }
         // Gate re-renders — only update UI if this machine is involved in the snipe change
@@ -498,26 +502,30 @@ window.startCloudSync = function() {
 
 window.pushLaneToCloud = function(idx) {
     if (!dbRef_Store || window.isOfflineMode) return;
-    document.getElementById('statusDot').className = "status-dot status-syncing";
+    if (!store || !store.lanes || !store.lanes[idx-1]) return;
+    const statusDotEl = document.getElementById('statusDot');
+    if (statusDotEl) statusDotEl.className = "status-dot status-syncing";
     const updates = {};
     const lane = store.lanes[idx-1];
     const now = Date.now();
-    updates[`lanes/${idx-1}/d`]           = lane.d;
-    updates[`lanes/${idx-1}/w`]           = lane.w;
-    updates[`lanes/${idx-1}/locked`]      = lane.locked;
-    updates[`lanes/${idx-1}/disabled`]    = lane.disabled || false;
+    updates[`lanes/${idx-1}/d`]           = lane.d ?? '';
+    updates[`lanes/${idx-1}/w`]           = lane.w ?? '';
+    updates[`lanes/${idx-1}/locked`]      = lane.locked !== undefined ? Boolean(lane.locked) : true;
+    updates[`lanes/${idx-1}/disabled`]    = Boolean(lane.disabled);
     updates[`lanes/${idx-1}/attempts`]    = lane.attempts ?? 0;
-    updates[`lanes/${idx-1}/smartActive`] = lane.smartActive ?? false;
-    updates[`lanes/${idx-1}/lastD`]       = lane.lastD !== null && lane.lastD !== undefined ? Number(lane.lastD) : null;
-    updates[`lanes/${idx-1}/lastW`]       = lane.lastW !== null && lane.lastW !== undefined ? Number(lane.lastW) : null;
+    updates[`lanes/${idx-1}/smartActive`] = Boolean(lane.smartActive);
+    updates[`lanes/${idx-1}/lastD`]       = lane.lastD !== null && lane.lastD !== undefined && !isNaN(Number(lane.lastD)) ? Number(lane.lastD) : null;
+    updates[`lanes/${idx-1}/lastW`]       = lane.lastW !== null && lane.lastW !== undefined && !isNaN(Number(lane.lastW)) ? Number(lane.lastW) : null;
     updates[`lanes/${idx-1}/stableCount`] = lane.stableCount ?? 0;
     updates[`lanes/${idx-1}/lastUpdated`] = now;
     updates['lastUpdated']                = serverTimestamp();
     update(dbRef_Store, updates).then(() => {
-        document.getElementById('statusDot').className = "status-dot status-online";
+        const dot = document.getElementById('statusDot');
+        if (dot) dot.className = "status-dot status-online";
     }).catch((e) => {
         console.error(e);
-        document.getElementById('statusDot').className = "status-dot status-offline";
+        const dot = document.getElementById('statusDot');
+        if (dot) dot.className = "status-dot status-offline";
         window.showAdminToast("❌ Network Error: Sync failed.");
     });
 };

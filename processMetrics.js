@@ -1,4 +1,5 @@
 import { ref, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { escapeHTML } from "./utils.js";
 
 window.openProcessMetrics = function() {
     const modal = document.getElementById('processMetricsModal');
@@ -6,6 +7,7 @@ window.openProcessMetrics = function() {
 
     const config = window.getConfig ? window.getConfig() : (window.config || { lanes: 4, currentMachine: 1 });
     const lanes = config.lanes || 4;
+    window.sessionContext = window.sessionContext || {};
     const ctx = window.sessionContext['M' + (config.currentMachine || 1)] || {};
 
     let html = `
@@ -17,11 +19,11 @@ window.openProcessMetrics = function() {
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                 <div>
                     <label for="pm-gross-yield">Gross Yield %</label>
-                    <input type="number" id="pm-gross-yield" class="lane-input" value="${ctx.grossYield ?? ''}">
+                    <input type="number" id="pm-gross-yield" class="lane-input" value="${escapeHTML(ctx.grossYield ?? '')}">
                 </div>
                 <div>
                     <label for="pm-product-yield">Product Yield %</label>
-                    <input type="number" id="pm-product-yield" class="lane-input" value="${ctx.productYield ?? ''}">
+                    <input type="number" id="pm-product-yield" class="lane-input" value="${escapeHTML(ctx.productYield ?? '')}">
                 </div>
     `;
 
@@ -29,38 +31,38 @@ window.openProcessMetrics = function() {
         html += `
                 <div>
                     <label for="pm-weight-s1s2">Weight S1/S2</label>
-                    <input type="number" id="pm-weight-s1s2" class="lane-input" value="${ctx.weightS1S2 ?? ''}">
+                    <input type="number" id="pm-weight-s1s2" class="lane-input" value="${escapeHTML(ctx.weightS1S2 ?? '')}">
                 </div>
                 <div>
                     <label for="pm-weight-s3s4">Weight S3/S4</label>
-                    <input type="number" id="pm-weight-s3s4" class="lane-input" value="${ctx.weightS3S4 ?? ''}">
+                    <input type="number" id="pm-weight-s3s4" class="lane-input" value="${escapeHTML(ctx.weightS3S4 ?? '')}">
                 </div>
                 <div>
                     <label for="pm-height-s1s2">Height S1/S2</label>
-                    <input type="number" id="pm-height-s1s2" class="lane-input" value="${ctx.heightS1S2 ?? ''}">
+                    <input type="number" id="pm-height-s1s2" class="lane-input" value="${escapeHTML(ctx.heightS1S2 ?? '')}">
                 </div>
                 <div>
                     <label for="pm-height-s3s4">Height S3/S4</label>
-                    <input type="number" id="pm-height-s3s4" class="lane-input" value="${ctx.heightS3S4 ?? ''}">
+                    <input type="number" id="pm-height-s3s4" class="lane-input" value="${escapeHTML(ctx.heightS3S4 ?? '')}">
                 </div>
         `;
     } else if (lanes === 2) {
         html += `
                 <div>
                     <label for="pm-weight-s1">Weight S1</label>
-                    <input type="number" id="pm-weight-s1" class="lane-input" value="${ctx.weightS1 ?? ''}">
+                    <input type="number" id="pm-weight-s1" class="lane-input" value="${escapeHTML(ctx.weightS1 ?? '')}">
                 </div>
                 <div>
                     <label for="pm-weight-s2">Weight S2</label>
-                    <input type="number" id="pm-weight-s2" class="lane-input" value="${ctx.weightS2 ?? ''}">
+                    <input type="number" id="pm-weight-s2" class="lane-input" value="${escapeHTML(ctx.weightS2 ?? '')}">
                 </div>
                 <div>
                     <label for="pm-height-s1">Height S1</label>
-                    <input type="number" id="pm-height-s1" class="lane-input" value="${ctx.heightS1 ?? ''}">
+                    <input type="number" id="pm-height-s1" class="lane-input" value="${escapeHTML(ctx.heightS1 ?? '')}">
                 </div>
                 <div>
                     <label for="pm-height-s2">Height S2</label>
-                    <input type="number" id="pm-height-s2" class="lane-input" value="${ctx.heightS2 ?? ''}">
+                    <input type="number" id="pm-height-s2" class="lane-input" value="${escapeHTML(ctx.heightS2 ?? '')}">
                 </div>
         `;
     }
@@ -118,13 +120,17 @@ window.saveProcessMetrics = function() {
     }
 
     const machineId = 'M' + (config.currentMachine || 1);
+    window.sessionContext = window.sessionContext || {};
     if (!window.sessionContext[machineId]) {
         window.sessionContext[machineId] = {};
     }
     window.sessionContext[machineId] = { ...window.sessionContext[machineId], ...data };
-    localStorage.setItem('dsi_session_context', JSON.stringify(window.sessionContext));
+    if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('dsi_session_context', JSON.stringify(window.sessionContext));
+    }
 
-    if (window.dbRef_Store && window.db) {
+    const dbRefStore = window.dbRef_Store || (typeof window.getDbRefStore === 'function' ? window.getDbRefStore() : null);
+    if (!window.isOfflineMode && dbRefStore && window.db) {
         const ctxRef = ref(window.db, `stores/${machineId}/processContext`);
         update(ctxRef, data).catch(e => console.warn('Failed to push process context:', e));
     }

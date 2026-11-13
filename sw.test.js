@@ -45,7 +45,20 @@ test("Install event calls skipWaiting and caches assets", async () => {
         './',
         './index.html',
         './styles.css',
+        './utils.js',
+        './portionBrain.js',
+        './adminCenter.js',
+        './shiftHistory.js',
+        './operatorUI.js',
+        './machineSettings.js',
         './app.js',
+        './translations.js',
+        './comms.js',
+        './supervisor.js',
+        './processMetrics.js',
+        './yield.js',
+        './downtime.js',
+        './profiler.js',
         './manifest.json'
     ]);
 });

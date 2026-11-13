@@ -5,6 +5,8 @@ import { ref, get, set, onValue, update, query, orderByChild, equalTo } from "ht
 // =====================================================================
 
 let usersDbRef = null;
+let unsubAdminUsers = null;
+let unsubAdminRadar = null;
 let notifiedSet = new Set(
     JSON.parse((typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('dsi_notified') : null) || '[]')
 );
@@ -59,8 +61,12 @@ function openAdmin() {
     }
     document.getElementById('adminModal').style.display = 'flex';
     if (!usersDbRef) {
+        if (typeof unsubAdminUsers === 'function') {
+            unsubAdminUsers();
+            unsubAdminUsers = null;
+        }
         usersDbRef = ref(getDb(), 'users');
-        onValue(usersDbRef, (snap) => {
+        unsubAdminUsers = onValue(usersDbRef, (snap) => {
             const users = snap.val() || {};
             const recent = [], approved = [], unapproved = [];
             const now = Date.now();
@@ -95,6 +101,11 @@ function openAdmin() {
                 unapprovedList.appendChild(window.buildAdminUserCard(k, d, false));
             });
         }, (error) => {
+            usersDbRef = null;
+            if (typeof unsubAdminUsers === 'function') {
+                unsubAdminUsers();
+                unsubAdminUsers = null;
+            }
             console.error("Firebase permission denied:", error);
             window.showAdminToast("Access Denied: Supervisor clearance required.");
             document.getElementById('adminModal').style.display = 'none';
@@ -348,13 +359,19 @@ function pingAdmin() {
 }
 
 function startAdminRadar() {
-    onValue(ref(getDb(), 'users'), (snap) => {
+    if (typeof unsubAdminRadar === 'function') {
+        unsubAdminRadar();
+        unsubAdminRadar = null;
+    }
+    unsubAdminRadar = onValue(ref(getDb(), 'users'), (snap) => {
         const users = snap.val() || {};
         for (let uid in users) {
             const u = users[uid];
-            if (u.requestPending === true && u.approved !== true && !notifiedSet.has(uid)) {
+            if (u && u.requestPending === true && u.approved !== true && !notifiedSet.has(uid)) {
                 notifiedSet.add(uid); persistNotifiedSet();
-                window.fireNativeNotification('🔑 Access Request', `${u.displayName || 'Someone'} wants access!`);
+                if (typeof window.fireNativeNotification === 'function') {
+                    window.fireNativeNotification('🔑 Access Request', `${u.displayName || 'Someone'} wants access!`);
+                }
             }
         }
     });
@@ -369,6 +386,14 @@ function showAdminToast(msg) {
 }
 
 function initAdminCenter() {
+    if (typeof unsubAdminUsers === 'function') {
+        unsubAdminUsers();
+        unsubAdminUsers = null;
+    }
+    if (typeof unsubAdminRadar === 'function') {
+        unsubAdminRadar();
+        unsubAdminRadar = null;
+    }
     usersDbRef = null;
     notifiedSet = new Set(
         JSON.parse((typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('dsi_notified') : null) || '[]')

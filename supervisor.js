@@ -246,10 +246,16 @@ window.getAbsoluteLatest = function(machineHistories) {
     if (!machineHistories) return null;
     let latestEntry = null, activeProduct = '';
     for (let prodKey in machineHistories) {
+        if (!machineHistories[prodKey]) continue;
         let entries = Array.isArray(machineHistories[prodKey]) ? machineHistories[prodKey] : Object.values(machineHistories[prodKey]);
         if (entries && entries.length > 0) {
-            let entry = entries[0];
-            if (!latestEntry || (entry.timestamp || 0) > (latestEntry.timestamp || 0)) { latestEntry = entry; activeProduct = prodKey.includes('lunch') ? 'lunch' : 'bfast'; }
+            for (let i = 0; i < entries.length; i++) {
+                let entry = entries[i];
+                if (entry && (!latestEntry || (entry.timestamp || 0) > (latestEntry.timestamp || 0))) {
+                    latestEntry = entry;
+                    activeProduct = prodKey.includes('lunch') ? 'lunch' : 'bfast';
+                }
+            }
         }
     }
     return latestEntry ? { entry: latestEntry, product: activeProduct } : null;
@@ -259,9 +265,10 @@ window.getRecentChecks = function(machineHistories, n, targetProduct = null) {
     if (!machineHistories) return [];
     let all = [];
     for (let prodKey in machineHistories) {
+        if (!machineHistories[prodKey]) continue;
         if (targetProduct && !prodKey.includes(targetProduct)) continue;
         let entries = Array.isArray(machineHistories[prodKey]) ? machineHistories[prodKey] : Object.values(machineHistories[prodKey]);
-        entries.forEach(e => all.push(e));
+        entries.forEach(e => { if (e) all.push(e); });
     }
     return all.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)).slice(0, n);
 };
@@ -349,8 +356,8 @@ window.buildSupCard = function(title, dataObj, recentChecks, m) {
     <div class="sup-card ${isStale ? 'stale' : ''}">
         <div class="sup-header" style="align-items:center;">
             <div>
-                <h2 class="sup-title">${title} <span style="font-size:0.8rem; color:gray; font-weight:normal;">• ${window.t(dataObj.product)}</span></h2>
-                <div class="sup-meta" style="text-align:left;">${window.t('target')}: ${target}g<strong style="display:inline-block; margin-left:6px;">${entry.time}${isStale ? ' ⚠️' : ''}</strong></div>
+                <h2 class="sup-title">${escapeHTML(title)} <span style="font-size:0.8rem; color:gray; font-weight:normal;">• ${escapeHTML(window.t(dataObj.product))}</span></h2>
+                <div class="sup-meta" style="text-align:left;">${window.t('target')}: ${target}g<strong style="display:inline-block; margin-left:6px;">${escapeHTML(entry.time)}${isStale ? ' ⚠️' : ''}</strong></div>
             </div>
             <button class="btn-icon" style="border:none; font-size:1.3rem; height:40px; width:40px; background:rgba(128,128,128,0.1); flex-shrink:0;" onclick="window.openSupHistory(${m})" aria-label="View Detailed Logs" title="View Detailed Logs">📋</button>
         </div>
@@ -407,9 +414,9 @@ window.openSupHistory = function(machineNum) {
             if (r.isMarker) {
                 let color = 'var(--perfect)', bg = 'rgba(0,198,240,0.1)';
                 if (r.isFail) { color = 'var(--danger)'; bg = 'rgba(255,77,77,0.1)'; }
-                if (r.text.includes('SHIFT ENDED')) { color = 'var(--text)'; bg = 'rgba(128,128,128,0.1)'; }
+                if ((r.text || '').includes('SHIFT ENDED')) { color = 'var(--text)'; bg = 'rgba(128,128,128,0.1)'; }
                 const photoHtml = r.photoRef
-                    ? `<img data-photoref="${r.photoRef}" style="width:100%; max-height:200px; object-fit:cover; border-radius:6px; margin-top:10px; border:1px solid rgba(0,0,0,0.2); cursor:pointer;" onclick="window.loadAndViewPhoto(this)">`
+                    ? `<img data-photoref="${escapeHTML(r.photoRef)}" style="width:100%; max-height:200px; object-fit:cover; border-radius:6px; margin-top:10px; border:1px solid rgba(0,0,0,0.2); cursor:pointer;" onclick="window.loadAndViewPhoto(this)">`
                     : '';
                 return `<div style="background:${bg}; border:1px solid ${color}; border-radius:8px; padding:12px; text-align:center; font-weight:bold; font-size:0.85rem; margin-bottom:8px; color:${color}; flex-shrink:0; box-shadow:var(--shadow);">${escapeHTML(r.text)} • ${escapeHTML(r.time)}${photoHtml}</div>`;
             }
@@ -420,6 +427,8 @@ window.openSupHistory = function(machineNum) {
                     <span class="hist-lane-wt">${escapeHTML(l.w)}</span>
                     <span class="hist-lane-dens">${escapeHTML(l.d)}</span>
                 </div>`).join('');
+            const formattedAvg = r.avg ? (String(r.avg).endsWith('g') ? String(r.avg) : `${r.avg}g`) : '--';
+            const formattedTarget = r.target ? (String(r.target).endsWith('g') ? String(r.target) : `${r.target}g`) : '--g';
             return `
             <div class="hist-card expanded" style="margin-bottom:8px; flex-shrink:0;">
                 <div class="hist-card-header" style="cursor:default;">
@@ -427,10 +436,10 @@ window.openSupHistory = function(machineNum) {
                         <span class="hist-card-time">${escapeHTML(r.time)}</span>
                         ${r.operator ? `<span style="font-size:0.72rem; opacity:0.6; margin-left:8px;">by ${escapeHTML(r.operator)}</span>` : ''}
                     </div>
-                    <span class="hist-card-avg">Avg: <strong>${escapeHTML(r.avg)}g</strong></span>
+                    <span class="hist-card-avg">Avg: <strong>${escapeHTML(formattedAvg)}</strong></span>
                 </div>
                 <div class="hist-card-body" style="display:block;">
-                    <div style="font-size:0.72rem; opacity:0.55; margin-bottom:4px;">${window.t('target')}: ${r.target || '--'}g</div>
+                    <div style="font-size:0.72rem; opacity:0.55; margin-bottom:4px;">${window.t('target')}: ${escapeHTML(formattedTarget)}</div>
                     <div class="hist-lane-grid">${laneGrid}</div>
                 </div>
             </div>`;

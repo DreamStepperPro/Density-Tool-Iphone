@@ -127,7 +127,7 @@ window.renderChat = function(messages) {
                 if (role === 'supervisor' || window.myUid === window.ADMIN_UID) {
                     window.fireNativeNotification(`DSI Alert: ${msg.machine}`, displayText);
                 } else if (!isSosOpen) {
-                    if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                    if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([100, 50, 100]);
                 }
             }
         }
@@ -155,7 +155,7 @@ window.enableSystemNotifications = function() {
 window.fireNativeNotification = function(title, body) {
     if ("Notification" in window && Notification.permission === "granted") {
         try { new Notification(title, { body }); } catch(e) {}
-        if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
+        if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([300, 100, 300]);
     }
     window.showAdminToast(`📻 ${title} - ${body}`);
 };

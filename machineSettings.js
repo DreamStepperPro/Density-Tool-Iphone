@@ -98,8 +98,20 @@ export function toggleSettings() {
     }
 }
 
+function clearPendingTimers() {
+    if (typeof window !== 'undefined') {
+        if (window.weightDebounceTimers) {
+            Object.values(window.weightDebounceTimers).forEach(t => clearTimeout(t));
+            window.weightDebounceTimers = {};
+        }
+        if (typeof window.resetAutoSaveState === 'function') {
+            window.resetAutoSaveState();
+        }
+    }
+}
+
 export function exportBetaData() {
-    if (window.betaData.length === 0) { window.showAdminToast("⚠️ No beta data to export."); return; }
+    if (!window.betaData || window.betaData.length === 0) { window.showAdminToast("⚠️ No beta data to export."); return; }
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(window.betaData, null, 2));
     const dlAnchorElem = document.createElement('a');
     dlAnchorElem.setAttribute("href", dataStr);
@@ -109,7 +121,7 @@ export function exportBetaData() {
     dlAnchorElem.remove();
     if (confirm("Clear local beta data after export?")) {
         window.betaData = [];
-        localStorage.removeItem('dsi_beta_data');
+        if (typeof localStorage !== 'undefined') localStorage.removeItem('dsi_beta_data');
         window.showAdminToast("🗑️ Beta data cleared.");
     }
 }
@@ -122,7 +134,7 @@ export function saveLocalSettings() {
     if (document.getElementById('setSmart'))     config.smart     = document.getElementById('setSmart').value;
     if (document.getElementById('setInputMode')) config.inputMode = document.getElementById('setInputMode').value;
     if (document.getElementById('setTheme'))     config.theme     = document.getElementById('setTheme').value;
-    localStorage.setItem('dsi_config_v11', JSON.stringify(config));
+    if (typeof localStorage !== 'undefined') localStorage.setItem('dsi_config_v11', JSON.stringify(config));
 }
 
 export function toggleTheme() {
@@ -160,7 +172,7 @@ export function completeSetup() {
     config.machines = parseInt(document.getElementById('setupMachines').value);
     config.lanes    = parseInt(document.getElementById('setupLanes').value);
     config.product  = document.getElementById('setupProd').value;
-    localStorage.setItem('dsi_setup_done', 'true');
+    if (typeof localStorage !== 'undefined') localStorage.setItem('dsi_setup_done', 'true');
     window.saveLocalSettings();
     document.getElementById('setupWizard').style.display = 'none';
     window.routeUserByRole();
@@ -168,7 +180,7 @@ export function completeSetup() {
 
 export function factoryReset() {
     if (confirm("Erase LOCAL settings? Cloud data remains.")) {
-        localStorage.clear();
+        if (typeof localStorage !== 'undefined') localStorage.clear();
         location.reload();
     }
 }
@@ -225,6 +237,7 @@ export function switchMachine(m) {
         }
     }
 
+    clearPendingTimers();
     config.currentMachine = mNum;
     window.saveLocalSettings();
     window.renderInterface();
@@ -247,6 +260,7 @@ export function switchMachine(m) {
 
 export function switchProfile() {
     const config = _getConfig();
+    clearPendingTimers();
     window.departmentSnipe = { active: false };
     config.lanes   = parseInt(document.getElementById('setLanes').value);
     config.product = document.getElementById('setProd').value;

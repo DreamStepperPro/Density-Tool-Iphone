@@ -193,4 +193,20 @@ describe("Machine Switching Logic", () => {
     expect(global.config.currentMachine).toBe(2);
     expect(historyCardsEl.innerHTML).toContain("Machine Switch: DSI 1 -> DSI 2");
   });
+
+  test("Test 6: Verify real machineSettings.switchMachine clears pending weightDebounceTimers and resetAutoSaveState", async () => {
+    const { switchMachine } = await import("./machineSettings.js?isolated=" + Math.random());
+    global.window.getConfig = () => global.config;
+    global.window.resetAutoSaveState = mock();
+    let timerFired = false;
+    global.window.weightDebounceTimers = {
+      1: setTimeout(() => { timerFired = true; }, 5000)
+    };
+
+    switchMachine(2);
+
+    expect(global.window.resetAutoSaveState).toHaveBeenCalledTimes(1);
+    expect(Object.keys(global.window.weightDebounceTimers).length).toBe(0);
+    expect(timerFired).toBe(false);
+  });
 });
