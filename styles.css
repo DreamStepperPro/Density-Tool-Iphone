@@ -270,3 +270,32 @@ button:focus-visible, [role="button"]:focus-visible, select:focus-visible, input
 .btn-delete-row:active { transform: scale(0.8); }
 .btn-pop { animation: click-pop 0.2s ease-out; }
 @keyframes click-pop { 0% { transform: scale(1); } 50% { transform: scale(0.92); } 100% { transform: scale(1); } }
+
+/* =====================================================================
+   SUNSET RETIREMENT NOTICE OVERLAY
+   ===================================================================== */
+.sunset-overlay { background: rgba(6, 9, 18, 0.9); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.sunset-modal { max-width: 480px; padding: 22px 20px; border: 2px solid var(--border); user-select: text; -webkit-user-select: text; }
+.sunset-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.sunset-badge { font-size: 0.7rem; font-weight: 900; letter-spacing: 1.5px; color: var(--perfect); background: rgba(0, 198, 240, 0.14); border: 1px solid rgba(0, 198, 240, 0.45); padding: 4px 10px; border-radius: 999px; user-select: none; }
+.sunset-lang-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--input-bg); color: var(--text); border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 11px; font-size: 0.8rem; font-weight: 800; cursor: pointer; box-shadow: var(--shadow); transition: border-color 0.2s, transform 0.15s; user-select: none; }
+.sunset-lang-btn:active { transform: scale(0.96); }
+.sunset-lang-opt { opacity: 0.55; transition: opacity 0.2s, color 0.2s; }
+.sunset-lang-opt.active { opacity: 1; color: var(--info); }
+.sunset-lang-sep { opacity: 0.4; }
+.sunset-title { margin: 0 0 12px; font-size: 1.25rem; line-height: 1.3; font-weight: 900; color: var(--text); }
+.sunset-body { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.55; color: var(--text); opacity: 0.92; }
+.sunset-callout { background: var(--input-bg); border: 1px solid var(--border); border-left: 4px solid var(--info); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.sunset-callout p { margin: 0; font-size: 0.86rem; line-height: 1.48; color: var(--text); }
+.sunset-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.sunset-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; text-decoration: none; padding: 13px 14px; border-radius: 12px; font-weight: 800; transition: opacity 0.2s, transform 0.15s; box-shadow: var(--shadow); }
+.sunset-cta:active { opacity: 0.88; transform: scale(0.99); }
+.sunset-cta-primary { background: var(--info); color: #ffffff; border: 1.5px solid var(--info); }
+.sunset-cta-email { background: var(--input-bg); color: var(--text); border: 1.5px solid var(--accent); }
+.sunset-cta-label { font-size: 0.98rem; letter-spacing: 0.2px; }
+.sunset-cta-sub { font-size: 0.78rem; font-weight: 600; opacity: 0.9; word-break: break-all; user-select: text; -webkit-user-select: text; }
+.sunset-cta-email .sunset-cta-sub { color: var(--accent); }
+body.dark-mode .sunset-cta-email .sunset-cta-sub { color: var(--perfect); }
+.sunset-dismiss-btn { width: 100%; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-top: 2px; font-size: 0.85rem; font-weight: 700; opacity: 0.8; cursor: pointer; transition: opacity 0.2s, background-color 0.2s; }
+.sunset-dismiss-btn:hover { opacity: 1; background: rgba(128, 128, 128, 0.08); }
+.sunset-dismiss-btn:active { opacity: 0.7; }

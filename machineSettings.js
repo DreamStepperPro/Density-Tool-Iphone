@@ -330,27 +330,180 @@ export function toggleSandboxMode() {
     window.toggleSettings();
 }
 
+// =====================================================================
+// SUNSET RETIREMENT NOTICE ENGINE (Dec 31, 2026 Cutoff)
+// =====================================================================
+export const SUNSET_CUTOFF_MS = new Date(2027, 0, 1, 0, 0, 0).getTime();
+export const SUNSET_DISMISS_KEY = 'sunsetNoticeDismissed';
+
+let _sunsetActiveNowMs = null;
+let _sunsetIsLocked = false;
+let _sunsetKeydownHandler = null;
+let _sunsetBackdropHandler = null;
+let _sunsetOverlayEl = null;
+
+export function isPostSunset(nowMs = Date.now()) {
+    return Number(nowMs) >= SUNSET_CUTOFF_MS;
+}
+
+function _detachSunsetListeners() {
+    if (_sunsetKeydownHandler && typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+        document.removeEventListener('keydown', _sunsetKeydownHandler);
+    }
+    if (_sunsetBackdropHandler && _sunsetOverlayEl && typeof _sunsetOverlayEl.removeEventListener === 'function') {
+        _sunsetOverlayEl.removeEventListener('click', _sunsetBackdropHandler);
+    }
+    _sunsetKeydownHandler = null;
+    _sunsetBackdropHandler = null;
+    _sunsetOverlayEl = null;
+}
+
+function _syncSunsetTranslations(overlay) {
+    if (typeof window === 'undefined' || typeof window.t !== 'function') return;
+    const config = _getConfig();
+    const lang = config.lang || 'en';
+    if (overlay && typeof overlay.querySelectorAll === 'function') {
+        overlay.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = typeof el.getAttribute === 'function' ? el.getAttribute('data-i18n') : null;
+            if (key) {
+                const translated = window.t(key);
+                if (translated && translated !== key) el.innerText = translated;
+            }
+        });
+    }
+    if (typeof document !== 'undefined' && typeof document.getElementById === 'function') {
+        const sunsetEn = document.getElementById('sunsetLangEn');
+        const sunsetEs = document.getElementById('sunsetLangEs');
+        if (sunsetEn && sunsetEn.classList && typeof sunsetEn.classList.toggle === 'function') {
+            sunsetEn.classList.toggle('active', lang === 'en');
+        }
+        if (sunsetEs && sunsetEs.classList && typeof sunsetEs.classList.toggle === 'function') {
+            sunsetEs.classList.toggle('active', lang === 'es');
+        }
+    }
+}
+
+export function dismissSunsetNotice(nowMs) {
+    const effectiveNow = nowMs !== undefined ? nowMs : (_sunsetActiveNowMs !== null ? _sunsetActiveNowMs : Date.now());
+    if (isPostSunset(effectiveNow) || (nowMs === undefined && _sunsetIsLocked)) {
+        return false;
+    }
+
+    if (typeof sessionStorage !== 'undefined' && typeof sessionStorage.setItem === 'function') {
+        sessionStorage.setItem(SUNSET_DISMISS_KEY, '1');
+    }
+
+    if (typeof document !== 'undefined' && typeof document.getElementById === 'function') {
+        const overlay = document.getElementById('sunsetNoticeOverlay');
+        if (overlay && overlay.style) {
+            overlay.style.display = 'none';
+        }
+    }
+
+    _detachSunsetListeners();
+    return true;
+}
+
+export function initSunsetNotice(nowMs = Date.now()) {
+    _detachSunsetListeners();
+    _sunsetActiveNowMs = nowMs;
+    const postSunset = isPostSunset(nowMs);
+    _sunsetIsLocked = postSunset;
+
+    if (typeof document === 'undefined' || typeof document.getElementById !== 'function') {
+        return { shown: false, postSunset };
+    }
+
+    const overlay = document.getElementById('sunsetNoticeOverlay');
+    if (!overlay) {
+        return { shown: false, postSunset };
+    }
+
+    _syncSunsetTranslations(overlay);
+
+    const dismissBtn = document.getElementById('sunsetDismissBtn');
+    const alreadyDismissed = typeof sessionStorage !== 'undefined'
+        && typeof sessionStorage.getItem === 'function'
+        && sessionStorage.getItem(SUNSET_DISMISS_KEY) === '1';
+
+    if (postSunset) {
+        if (overlay.style) {
+            overlay.style.display = 'flex';
+            overlay.style.zIndex = '100000';
+        }
+        if (dismissBtn) {
+            if (dismissBtn.style) dismissBtn.style.display = 'none';
+            dismissBtn.hidden = true;
+        }
+        if (typeof overlay.setAttribute === 'function') {
+            overlay.setAttribute('data-sunset-mode', 'permanent');
+        }
+        return { shown: true, postSunset: true };
+    }
+
+    if (alreadyDismissed) {
+        if (overlay.style) overlay.style.display = 'none';
+        return { shown: false, postSunset: false };
+    }
+
+    if (overlay.style) {
+        overlay.style.display = 'flex';
+        overlay.style.zIndex = '10000';
+    }
+    if (dismissBtn) {
+        if (dismissBtn.style) dismissBtn.style.display = 'block';
+        dismissBtn.hidden = false;
+    }
+    if (typeof overlay.setAttribute === 'function') {
+        overlay.setAttribute('data-sunset-mode', 'dismissible');
+    }
+
+    _sunsetOverlayEl = overlay;
+    if (typeof document.addEventListener === 'function') {
+        _sunsetKeydownHandler = (e) => {
+            if (e && e.key === 'Escape') {
+                dismissSunsetNotice(_sunsetActiveNowMs);
+            }
+        };
+        document.addEventListener('keydown', _sunsetKeydownHandler);
+    }
+    if (typeof overlay.addEventListener === 'function') {
+        _sunsetBackdropHandler = (e) => {
+            if (e && e.target === overlay) {
+                dismissSunsetNotice(_sunsetActiveNowMs);
+            }
+        };
+        overlay.addEventListener('click', _sunsetBackdropHandler);
+    }
+
+    return { shown: true, postSunset: false };
+}
+
 let logoTapCount = 0;
 let logoTapTimer;
 
 export function initMachineSettings() {
     if (typeof window !== 'undefined') {
-        window.getCloudMachine   = getCloudMachine;
-        window.getModeKey        = getModeKey;
-        window.toggleSettings    = toggleSettings;
-        window.exportBetaData    = exportBetaData;
-        window.saveLocalSettings = saveLocalSettings;
-        window.toggleTheme       = toggleTheme;
-        window.saveDisplayName   = saveDisplayName;
-        window.applyTheme        = applyTheme;
-        window.completeSetup     = completeSetup;
-        window.factoryReset      = factoryReset;
-        window.openHelp          = openHelp;
-        window.closeHelp         = closeHelp;
-        window.switchMachine     = switchMachine;
-        window.switchProfile     = switchProfile;
-        window.jumpstartNetwork  = jumpstartNetwork;
-        window.toggleSandboxMode = toggleSandboxMode;
+        window.getCloudMachine     = getCloudMachine;
+        window.getModeKey          = getModeKey;
+        window.toggleSettings      = toggleSettings;
+        window.exportBetaData      = exportBetaData;
+        window.saveLocalSettings   = saveLocalSettings;
+        window.toggleTheme         = toggleTheme;
+        window.saveDisplayName     = saveDisplayName;
+        window.applyTheme          = applyTheme;
+        window.completeSetup       = completeSetup;
+        window.factoryReset        = factoryReset;
+        window.openHelp            = openHelp;
+        window.closeHelp           = closeHelp;
+        window.switchMachine       = switchMachine;
+        window.switchProfile       = switchProfile;
+        window.jumpstartNetwork    = jumpstartNetwork;
+        window.toggleSandboxMode   = toggleSandboxMode;
+        window.SUNSET_CUTOFF_MS    = SUNSET_CUTOFF_MS;
+        window.isPostSunset        = isPostSunset;
+        window.initSunsetNotice    = initSunsetNotice;
+        window.dismissSunsetNotice = dismissSunsetNotice;
     }
 
     if (typeof document !== 'undefined') {

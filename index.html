@@ -19,6 +19,39 @@
     <div style="margin-top:20px; color:var(--perfect); font-weight:bold; letter-spacing:2px; font-size:0.8rem;">THE ADVANTAGE</div>
 </div>
 
+<!-- SUNSET RETIREMENT NOTICE OVERLAY -->
+<div class="modal-overlay sunset-overlay" id="sunsetNoticeOverlay" role="dialog" aria-modal="true" aria-labelledby="sunsetNoticeTitle" style="display:none; z-index:10000;">
+    <div class="modal sunset-modal">
+        <div class="sunset-header">
+            <span class="sunset-badge">CLIFTWORKS</span>
+            <button type="button" id="langToggleBtnSunset" class="sunset-lang-btn" onclick="window.toggleLanguage()" aria-label="Toggle language EN / ES">
+                <span id="sunsetLangEn" class="sunset-lang-opt active">EN</span>
+                <span class="sunset-lang-sep">/</span>
+                <span id="sunsetLangEs" class="sunset-lang-opt">ES</span>
+            </button>
+        </div>
+        <h2 id="sunsetNoticeTitle" class="sunset-title" data-i18n="sunsetTitle">This App Is Retiring — December 31, 2026</h2>
+        <p class="sunset-body" data-i18n="sunsetBody">Thank you to everyone who has been part of the development process of this GitHub app. It served its purpose well—finding practical solutions to real pain points in the industry—and on December 31, 2026, this legacy version will officially be sunset. The new app is a refined evolution of everything built here, engineered for better performance and reliability, and it will continue expanding toward feature parity wherever it makes sense.</p>
+        <div class="sunset-callout">
+            <p data-i18n="sunsetAndroidBeta">Android Beta Access: If you use an Android device, email below to be added to the beta tester page.</p>
+        </div>
+        <div class="sunset-callout">
+            <p data-i18n="sunsetOutsideTeams">Other Teams &amp; Facilities: If you are an outside user interested in bringing this app to your own work environment, reach out directly. CliftWorks takes its reputation seriously, and we will work with you to design a system that fits your operation best.</p>
+        </div>
+        <div class="sunset-actions">
+            <a class="sunset-cta sunset-cta-primary" href="https://dsi-pro-bcb5c.web.app/" target="_blank" rel="noopener noreferrer">
+                <span class="sunset-cta-label" data-i18n="sunsetOpenWebApp">Open New Web App</span>
+                <span class="sunset-cta-sub">https://dsi-pro-bcb5c.web.app/</span>
+            </a>
+            <a class="sunset-cta sunset-cta-email" href="mailto:cliftonharalson@gmail.com?subject=CliftWorks%20Android%20Beta%20%2F%20System%20Inquiry">
+                <span class="sunset-cta-label" data-i18n="sunsetEmailCta">Email CliftWorks</span>
+                <span class="sunset-cta-sub">cliftonharalson@gmail.com</span>
+            </a>
+            <button type="button" id="sunsetDismissBtn" class="sunset-dismiss-btn" onclick="window.dismissSunsetNotice()" data-i18n="sunsetDismiss">Continue to Legacy App</button>
+        </div>
+    </div>
+</div>
+
 <!-- ACCESS PENDING -->
 <div class="modal-overlay" id="accessDeniedOverlay" style="display:flex; z-index:300; background:var(--bg);">
     <div class="modal" style="text-align:center; max-width:350px;">

@@ -125,6 +125,11 @@ import {
     openHelp,
     closeHelp,
     switchProfile,
+    SUNSET_CUTOFF_MS,
+    SUNSET_DISMISS_KEY,
+    isPostSunset,
+    initSunsetNotice,
+    dismissSunsetNotice,
     initMachineSettings
 } from "./machineSettings.js";
 export {
@@ -143,7 +148,12 @@ export {
     factoryReset,
     openHelp,
     closeHelp,
-    switchProfile
+    switchProfile,
+    SUNSET_CUTOFF_MS,
+    SUNSET_DISMISS_KEY,
+    isPostSunset,
+    initSunsetNotice,
+    dismissSunsetNotice
 };
 const firebaseConfig = {
     apiKey: "AIzaSyA84WGuDvVMTci0KTZHVxDCle8dbiE1XB4",
@@ -312,6 +322,16 @@ let config = {
     machines: 2, lanes: 4, product: 'lunch', smart: 'auto', theme: 'light',
     currentMachine: 1, lang: 'en', inputMode: 'button', displayName: ''
 };
+try {
+    const earlySaved = typeof localStorage !== 'undefined' ? localStorage.getItem('dsi_config_v11') : null;
+    if (earlySaved) {
+        const parsedCfg = JSON.parse(earlySaved);
+        if (parsedCfg && typeof parsedCfg === 'object') {
+            if (parsedCfg.lang) config.lang = parsedCfg.lang;
+            if (parsedCfg.theme) config.theme = parsedCfg.theme;
+        }
+    }
+} catch (e) {}
 
 let store   = {};
 let history = [];
@@ -342,6 +362,7 @@ window.initApp = function() {
     if (!config.lang)      config.lang      = 'en';
     window.applyTheme();
     typeof window.applyTranslations === 'function' && window.applyTranslations();
+    typeof window.initSunsetNotice === 'function' && window.initSunsetNotice();
 
     const savedScale = typeof localStorage !== 'undefined' ? localStorage.getItem('densityAppScale') : null;
     if (savedScale) {
@@ -564,9 +585,25 @@ window.triggerGlobalShiftReset = triggerGlobalShiftReset;
 // MACHINE SWITCHING, SETTINGS & SANDBOX (Extracted to machineSettings.js)
 // =====================================================================
 initMachineSettings();
-window.switchMachine     = switchMachine;
-window.toggleSandboxMode = toggleSandboxMode;
-window.jumpstartNetwork  = jumpstartNetwork;
+window.switchMachine       = switchMachine;
+window.toggleSandboxMode   = toggleSandboxMode;
+window.jumpstartNetwork    = jumpstartNetwork;
+window.SUNSET_CUTOFF_MS    = SUNSET_CUTOFF_MS;
+window.isPostSunset        = isPostSunset;
+window.initSunsetNotice    = initSunsetNotice;
+window.dismissSunsetNotice = dismissSunsetNotice;
+
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    if (document.readyState === 'loading' || document.readyState === 'interactive') {
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.body && typeof window.applyTheme === 'function') window.applyTheme();
+            initSunsetNotice();
+        }, { once: true });
+    } else if (document.readyState === 'complete') {
+        if (document.body && typeof window.applyTheme === 'function') window.applyTheme();
+        initSunsetNotice();
+    }
+}
 
 // =====================================================================
 // ADMIN (Extracted to adminCenter.js)
