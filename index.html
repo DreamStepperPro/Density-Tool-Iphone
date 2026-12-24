@@ -1,648 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#1a1a22">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="manifest" href="manifest.json">
-    <title>The Night Shift Advantage v12.6</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="theme-color" content="#0B0F19">
+  <title>Night Shift Advantage Has Moved</title>
+  <link rel="icon" href="./favicon.ico">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #0B0F19;
+      color: #F3F4F6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #161B26;
+      border: 1px solid #2A3244;
+      border-top: 3px solid #E53935;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FCA5A5;
+      background: rgba(229, 57, 53, 0.14);
+      border: 1px solid rgba(229, 57, 53, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #CBD5E1;
+    }
+    .es {
+      font-size: 14px;
+      color: #94A3B8;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: #E53935;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+    .btn:hover { background: #D32F2F; }
+    .status {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-bottom: 18px;
+    }
+    .cancel {
+      background: none;
+      border: none;
+      color: #60A5FA;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0 4px;
+    }
+    .tip {
+      font-size: 13px;
+      color: #94A3B8;
+      background: #0F1420;
+      border: 1px solid #242C3D;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .footer {
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #242C3D;
+      padding-top: 14px;
+    }
+    .footer a { color: #93C5FD; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
-<div id="splashScreen" style="position:fixed; inset:0; z-index:99999; background:var(--card-bg); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.6s ease-out;">
-    <img id="splashLogo" src="logo.png" style="max-width:70%; max-height:220px; object-fit:contain; animation: pulseWarning 2s infinite;" alt="Advantage">
-    <div style="margin-top:20px; color:var(--perfect); font-weight:bold; letter-spacing:2px; font-size:0.8rem;">THE ADVANTAGE</div>
-</div>
+  <main class="card">
+    <span class="badge">Legacy Version Retired</span>
+    <h1>Night Shift Advantage Has Moved</h1>
+    <p>This older GitHub version has been retired. Open the new Night Shift Advantage app below for live updates and full offline support.</p>
+    <p class="es">Esta versión anterior ha sido retirada. Abre la nueva aplicación Night Shift Advantage abajo.</p>
 
-<!-- SUNSET RETIREMENT NOTICE OVERLAY -->
-<div class="modal-overlay sunset-overlay" id="sunsetNoticeOverlay" role="dialog" aria-modal="true" aria-labelledby="sunsetNoticeTitle" style="display:none; z-index:10000;">
-    <div class="modal sunset-modal">
-        <div class="sunset-header">
-            <span class="sunset-badge">CLIFTWORKS</span>
-            <button type="button" id="langToggleBtnSunset" class="sunset-lang-btn" onclick="window.toggleLanguage()" aria-label="Toggle language EN / ES">
-                <span id="sunsetLangEn" class="sunset-lang-opt active">EN</span>
-                <span class="sunset-lang-sep">/</span>
-                <span id="sunsetLangEs" class="sunset-lang-opt">ES</span>
-            </button>
-        </div>
-        <h2 id="sunsetNoticeTitle" class="sunset-title" data-i18n="sunsetTitle">This App Is Retiring — December 31, 2026</h2>
-        <p class="sunset-body" data-i18n="sunsetBody">Thank you to everyone who has been part of the development process of this GitHub app. It served its purpose well—finding practical solutions to real pain points in the industry—and on December 31, 2026, this legacy version will officially be sunset. The new app is a refined evolution of everything built here, engineered for better performance and reliability, and it will continue expanding toward feature parity wherever it makes sense.</p>
-        <div class="sunset-callout">
-            <p data-i18n="sunsetAndroidBeta">Android Beta Access: If you use an Android device, email below to be added to the beta tester page.</p>
-        </div>
-        <div class="sunset-callout">
-            <p data-i18n="sunsetOutsideTeams">Other Teams &amp; Facilities: If you are an outside user interested in bringing this app to your own work environment, reach out directly. CliftWorks takes its reputation seriously, and we will work with you to design a system that fits your operation best.</p>
-        </div>
-        <div class="sunset-actions">
-            <a class="sunset-cta sunset-cta-primary" href="https://dsi-pro-bcb5c.web.app/" target="_blank" rel="noopener noreferrer">
-                <span class="sunset-cta-label" data-i18n="sunsetOpenWebApp">Open New Web App</span>
-                <span class="sunset-cta-sub">https://dsi-pro-bcb5c.web.app/</span>
-            </a>
-            <a class="sunset-cta sunset-cta-email" href="mailto:cliftonharalson@gmail.com?subject=CliftWorks%20Android%20Beta%20%2F%20System%20Inquiry">
-                <span class="sunset-cta-label" data-i18n="sunsetEmailCta">Email CliftWorks</span>
-                <span class="sunset-cta-sub">cliftonharalson@gmail.com</span>
-            </a>
-            <button type="button" id="sunsetDismissBtn" class="sunset-dismiss-btn" onclick="window.dismissSunsetNotice()" data-i18n="sunsetDismiss">Continue to Legacy App</button>
-        </div>
-    </div>
-</div>
+    <a class="btn" href="https://dsi-pro-bcb5c.web.app/">Open Night Shift Advantage</a>
 
-<!-- ACCESS PENDING -->
-<div class="modal-overlay" id="accessDeniedOverlay" style="display:flex; z-index:300; background:var(--bg);">
-    <div class="modal" style="text-align:center; max-width:350px;">
-        <h2 id="loginHeader" style="color:var(--perfect); margin-top:0;">The Advantage</h2>
-        <p style="font-size:0.85rem; margin-bottom:15px; color:var(--text); opacity:0.8;">Enter your 4-digit PIN to access the floor.</p>
-        <div style="margin-bottom:20px;">
-            <input type="password" id="loginPin" aria-label="Enter your 4-digit PIN" pattern="[0-9]*" inputmode="numeric" maxlength="4" placeholder="••••"
-                style="font-size:2rem; text-align:center; letter-spacing:10px; width:100%; padding:10px; border-radius:10px; border:2px solid var(--border); background:var(--input-bg); color:var(--text); font-weight:bold; margin-bottom:10px;"
-                onkeydown="if(event.key==='Enter') window.loginWithPin()">
-            <button class="modal-btn" onclick="window.loginWithPin()" style="background:var(--success);">LOGIN</button>
-        </div>
-        <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;">
-        <details style="text-align:left; background:rgba(128,128,128,0.05); padding:10px; border-radius:8px; border:1px solid var(--border);">
-            <summary style="font-size:0.8rem; font-weight:bold; cursor:pointer; opacity:0.8;">New Device? Request Access</summary>
-            <div id="requestForm" style="margin-top:10px;">
-                <input type="text" id="reqName" aria-label="Enter your name or role" placeholder="Enter your name / role..." style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); margin-bottom:10px;" data-i18n-ph="enterName">
-                <button class="modal-btn" onclick="window.pingAdmin()" style="margin-top:0; background:var(--accent); font-size:0.85rem;" data-i18n="pingAdmin">PING ADMIN FOR ACCESS</button>
-                <div style="font-size:0.65rem; opacity:0.6; margin-top:10px; text-align:center; word-break:break-all;">Device: <span id="userIdDisplay">Loading...</span></div>
-            </div>
-        </details>
-        <button class="modal-btn secondary" onclick="window.forceOfflineMode()" style="margin-top:15px;" data-i18n="workOffline">WORK OFFLINE</button>
-    </div>
-</div>
-
-<!-- ADMIN TOAST -->
-<div id="adminToast" role="button" tabindex="0" aria-label="Open Command Center" onclick="window.openAdmin()" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.openAdmin(); }">
-    <span style="font-size:1.4rem;">🚨</span>
-    <span id="toastMsg">New Access Request!</span>
-</div>
-
-<!-- ADMIN COMMAND CENTER -->
-<div class="modal-overlay" id="adminModal" style="display:none; z-index:250;">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="color:var(--accent); margin:0;" data-i18n="cmdCenter">👑 Command Center</h2>
-            <button aria-label="Close" onclick="window.closeAdmin()" style="background:none; border:none; font-size:1.5rem; color:var(--text); cursor:pointer;">✕</button>
-        </div>
-        <div class="admin-tabs">
-            <button class="admin-tab active" onclick="window.switchAdminTab('recent')" id="tabBtnRecent">Recent Requests (Last 3 Days)</button>
-            <button class="admin-tab" onclick="window.switchAdminTab('approved')" id="tabBtnApproved">Approved Users</button>
-            <button class="admin-tab" onclick="window.switchAdminTab('unapproved')" id="tabBtnUnapproved">Unapproved / Revoked</button>
-        </div>
-        <div id="adminTabRecent" style="max-height:55vh; overflow-y:auto; display:block;"></div>
-        <div id="adminTabApproved" style="max-height:55vh; overflow-y:auto; display:none;"></div>
-        <div id="adminTabUnapproved" style="max-height:55vh; overflow-y:auto; display:none;"></div>
-    </div>
-</div>
-
-<!-- SETUP WIZARD -->
-<div class="modal-overlay" id="setupWizard" style="display:none;">
-    <div class="modal">
-        <h2>Initial Setup</h2>
-        <div class="modal-opt">
-            <label data-i18n="machines" for="setupMachines">Number of Machines</label>
-            <select id="setupMachines"><option value="1">1 Machine</option><option value="2" selected>2 Machines</option></select>
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="config" for="setupLanes">Lane Configuration</label>
-            <select id="setupLanes"><option value="2">Dual Lane (2)</option><option value="4" selected>Quad Lane (4)</option></select>
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="prodMode" for="setupProd">Default Product</label>
-            <select id="setupProd"><option value="lunch">Lunch (0.01)</option><option value="bfast">Breakfast (0.017)</option></select>
-        </div>
-        <button class="modal-btn" onclick="window.completeSetup()">START APP</button>
-    </div>
-</div>
-
-<!-- SETTINGS -->
-<div class="modal-overlay" id="settingsMenu">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2 style="margin:0;" data-i18n="options">⚙️ Options</h2>
-            <button aria-label="Close" onclick="window.toggleSettings()" style="background:none; border:none; font-size:1.5rem; color:var(--text); cursor:pointer;">✕</button>
-        </div>
-        <br>
-        <div class="modal-opt">
-            <label for="uiScaleSlider">⚙️ UI Layout Scale:</label>
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <input type="range" id="uiScaleSlider" min="0.75" max="1.25" step="0.05" value="1.0" style="flex: 1;" oninput="window.applyUIScale(this.value)">
-                <span id="uiScaleValue" style="font-weight: bold; width: 45px; text-align: right;">100%</span>
-            </div>
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="dispName" for="setDispName">Your Display Name</label>
-            <input type="text" id="setDispName" onblur="window.saveDisplayName()" placeholder="e.g., Big Mike" style="font-weight:normal;">
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="targetWt" for="setTarget">Target Weight (g)</label>
-            <input type="number" id="setTarget" inputmode="decimal" oninput="window.onTargetInput()" style="background:var(--input-bg);">
-            <div class="target-confirm" id="targetConfirm">
-                <span data-i18n="changeTarget">⚠️ Change target weight mid-shift?</span>
-                <div class="target-confirm-btns">
-                    <button class="btn-confirm-yes" onclick="window.confirmTargetChange()">Yes</button>
-                    <button class="btn-confirm-no" onclick="window.cancelTargetChange()">Cancel</button>
-                </div>
-            </div>
-        </div>
-        <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;">
-        <div class="modal-opt">
-            <label data-i18n="unlockMethod" for="setInputMode">Unlock Method</label>
-            <select id="setInputMode" onchange="window.saveLocalSettings()">
-                <option value="button" data-i18n="lockBtn">Lock Button (Default)</option>
-                <option value="longpress" data-i18n="longPress">Long Press (1s)</option>
-                <option value="doubletap" data-i18n="doubleTap">Double Tap</option>
-            </select>
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="machines" for="setMachines">Machines</label>
-            <select id="setMachines" onchange="window.saveLocalSettings()"><option value="1">1 Machine</option><option value="2">2 Machines</option></select>
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="config" for="setLanes">Configuration</label>
-            <select id="setLanes" onchange="window.switchProfile()"><option value="2" data-i18n="dualLane">Dual Lane</option><option value="4" data-i18n="quadLane">Quad Lane</option></select>
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="prodMode" for="setProd">Product Mode</label>
-            <select id="setProd" onchange="window.switchProfile()"><option value="lunch" data-i18n="lunch">Lunch</option><option value="bfast" data-i18n="bfast">Breakfast</option></select>
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="smartMode" for="setSmart">Smart Mode (Adaptive)</label>
-            <select id="setSmart" onchange="window.saveLocalSettings()"><option value="off">Off</option><option value="on">On</option><option value="auto">Auto</option></select>
-        </div>
-        <div class="modal-opt">
-            <label data-i18n="theme" for="setTheme">Theme</label>
-            <select id="setTheme" onchange="window.toggleTheme()"><option value="light">Light</option><option value="dark">Dark</option></select>
-        </div>
-        <button id="btnExportBeta" class="modal-btn" style="background:var(--accent); color:black; margin-top:6px; display:none;" onclick="window.exportBetaData()">📥 EXPORT BETA DATA (JSON)</button>
-        <button class="modal-btn" style="background:var(--perfect); color:black;" onclick="window.enableSystemNotifications()" data-i18n="enableAlerts">🔔 ENABLE SYSTEM ALERTS</button>
-        <button class="modal-btn" style="background:var(--info); color:white; margin-top:6px;" onclick="window.openProfiler()">🔍 DEEP SCAN PROFILER</button>
-        <button class="modal-btn secondary" onclick="window.openAbout()" style="margin-top:6px; border-color:var(--accent); color:var(--accent);" data-i18n="ourStory">📖 OUR STORY</button>
-        <button class="modal-btn secondary" onclick="window.openHelp()" style="margin-top:6px; border-color:var(--info); color:var(--info);" data-i18n="systemGuideBtn">🧠 SYSTEM GUIDE</button>
-        <button id="btnSandboxToggle" class="modal-btn btn-hidden" style="background:var(--warning); color:black; margin-top:6px;" onclick="window.toggleSandboxMode()">🧪 TOGGLE OFFLINE SANDBOX</button>
-        <button class="modal-btn" style="background:#444; color:white; margin-top:6px;" onclick="window.showDebugLogs()">🐞 DEVICE LOGS</button>
-        <button class="modal-btn" style="background:var(--success); color:white; margin-top:6px;" onclick="window.flushSmartLogic()">🧹 FLUSH SMART LOGIC</button>
-        <button class="modal-btn danger" onclick="window.factoryReset()" data-i18n="reset">FACTORY RESET (LOCAL)</button>
-    </div>
-</div>
-
-<!-- DEBUG BLACK BOX -->
-<div class="modal-overlay" id="debugModal" style="display:none; z-index:999;">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2 style="margin:0;">🐞 Black Box Logs</h2>
-            <button aria-label="Close" onclick="document.getElementById('debugModal').style.display='none'" style="background:none; border:none; font-size:1.5rem; color:var(--text); cursor:pointer;">✕</button>
-        </div>
-        <textarea id="debugLogOutput" readonly style="width:100%; height:300px; margin-top:10px; background:#111; color:#0f0; font-family:monospace; font-size:12px;"></textarea>
-    </div>
-</div>
-
-<!-- YIELD CALCULATOR MODAL -->
-<div class="modal-overlay" id="yieldModal" style="display:none; z-index:250;">
-    <div class="modal" style="max-width:500px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="color:var(--success); margin:0;">📊 Yield Calculator</h2>
-            <button aria-label="Close" onclick="window.closeYield()" style="background:none; border:none; font-size:1.5rem; color:var(--text); cursor:pointer;">✕</button>
-        </div>
-
-        <div class="yield-dash">
-            <div class="yield-stat">Input<br><span id="yInput">0.0</span> <span style="font-size:0.6rem; opacity:0.5; font-weight:normal; display:inline;">lbs</span></div>
-            <div class="yield-stat">Output<br><span id="yOutput">0.0</span> <span style="font-size:0.6rem; opacity:0.5; font-weight:normal; display:inline;">lbs</span></div>
-            <div class="yield-stat">Target<br><span style="color:var(--perfect)">97.08%</span></div>
-        </div>
-
-        <div class="yield-breakdown">
-            <div class="yb-item">Fillet: <span id="yPctFillet">0.0%</span></div>
-            <div class="yb-item">Nugget: <span id="yPctNugget">0.0%</span></div>
-            <div class="yb-item">Trim: <span id="yPctTrim">0.0%</span></div>
-        </div>
-
-        <hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">
-
-        <div style="max-height:40vh; overflow-y:auto; padding-right:5px;">
-            <h3 class="y-sec-title">🥩 Fillets</h3>
-            <div class="y-grid">
-                <div><label for="y10130">10130 (Lunch)</label><input type="number" id="y10130" oninput="window.calcYield()" placeholder="lbs" inputmode="decimal"></div>
-                <div><label for="y10070">10070 (Bfast)</label><input type="number" id="y10070" oninput="window.calcYield()" placeholder="lbs" inputmode="decimal"></div>
-            </div>
-            <h3 class="y-sec-title">🍗 Nuggets</h3>
-            <div class="y-grid">
-                <div><label for="y10114">10114</label><input type="number" id="y10114" oninput="window.calcYield()" placeholder="lbs" inputmode="decimal"></div>
-            </div>
-            <h3 class="y-sec-title">🔪 Trim</h3>
-            <div class="y-grid">
-                <div><label for="y30212">30212</label><input type="number" id="y30212" oninput="window.calcYield()" placeholder="lbs" inputmode="decimal"></div>
-                <div><label for="y30211">30211</label><input type="number" id="y30211" oninput="window.calcYield()" placeholder="lbs" inputmode="decimal"></div>
-                <div><label for="y15530">15530</label><input type="number" id="y15530" oninput="window.calcYield()" placeholder="lbs" inputmode="decimal"></div>
-                <div><label for="y15531">15531</label><input type="number" id="y15531" oninput="window.calcYield()" placeholder="lbs" inputmode="decimal"></div>
-                <div style="grid-column:span 2;">
-                    <label for="y40030boxes">40030 (BOXES — 40 lbs ea)</label>
-                    <input type="number" id="y40030boxes" oninput="window.calcYield()" placeholder="# of boxes" inputmode="numeric">
-                </div>
-            </div>
-        </div>
-
-        <div style="display:flex; gap:10px; margin-top:15px;">
-            <button class="modal-btn" style="background:var(--accent); margin-top:15px;" onclick="window.broadcastMidShiftYield()">📣 BROADCAST MID-SHIFT YIELD</button>
-            <div style="display:flex; gap:10px; margin-top:10px;">
-                <button class="modal-btn secondary" onclick="window.clearYieldInputs()">CLEAR</button>
-                <button class="modal-btn" onclick="window.saveEosYield()">SAVE EOS YIELD</button>
-            </div>
-        </div>
-
-        <hr style="border:0; border-top:1px solid var(--border); margin:20px 0 10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3 style="margin:0; font-size:1rem;">Weekly History</h3>
-            <button class="btn-icon" aria-label="Wipe Yield History" style="border:none; color:var(--danger); font-size:1rem;" onclick="window.wipeYieldHistory()">🗑️ WIPE</button>
-        </div>
-        <div id="yieldHistoryList" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
-    </div>
-</div>
-
-<!-- SOS / LINE DISPATCH MODAL -->
-<div class="modal-overlay" id="maintenanceModal" style="display:none; z-index:220;">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-            <h2 style="margin:0;" id="maintModalTitle">🔧 M1 Hardware Matrix</h2>
-            <div>
-                <button class="btn-icon" aria-label="View Logs" onclick="window.openMaintHistory()" style="border:none; font-size:1.2rem; margin-right:8px;" title="View Logs">📋</button>
-                <button aria-label="Close" class="btn-icon" onclick="window.closeMaintenance()" style="border:none; font-size:1.5rem;">×</button>
-            </div>
-        </div>
-        <p style="font-size:0.75rem; color:gray; margin-top:0; margin-bottom:15px;" data-i18n="maintHint">Tap a component to toggle its status.</p>
-
-        <div class="matrix-section-title" data-i18n="globalSys">System Level</div>
-        <div class="matrix-grid" style="grid-template-columns: 1fr; margin-bottom:15px;">
-            <div class="matrix-btn running" id="comp-sys" role="button" tabindex="0" aria-label="Toggle Entire Machine" onclick="window.toggleComponent('sys','comp_sys')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('sys','comp_sys'); }" style="flex-direction:row; padding:15px; justify-content:flex-start;">
-                <div class="matrix-dot"></div><span data-i18n="comp_sys" style="margin-left:8px; font-size:1rem;">Entire Machine (Hard Stop)</span>
-            </div>
-        </div>
-
-        <div class="matrix-section-title" data-i18n="waterjets">Waterjet Cutters</div>
-        <div class="matrix-grid">
-            <div class="matrix-btn running" id="comp-c1" role="button" tabindex="0" aria-label="Toggle Cutter 1" onclick="window.toggleComponent('c1','Cutter 1')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('c1','Cutter 1'); }"><div class="matrix-dot"></div>C1</div>
-            <div class="matrix-btn running" id="comp-c2" role="button" tabindex="0" aria-label="Toggle Cutter 2" onclick="window.toggleComponent('c2','Cutter 2')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('c2','Cutter 2'); }"><div class="matrix-dot"></div>C2</div>
-            <div class="matrix-btn running" id="comp-c3" role="button" tabindex="0" aria-label="Toggle Cutter 3" onclick="window.toggleComponent('c3','Cutter 3')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('c3','Cutter 3'); }"><div class="matrix-dot"></div>C3</div>
-            <div class="matrix-btn running" id="comp-c4" role="button" tabindex="0" aria-label="Toggle Cutter 4" onclick="window.toggleComponent('c4','Cutter 4')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('c4','Cutter 4'); }"><div class="matrix-dot"></div>C4</div>
-            <div class="matrix-btn running" id="comp-c5" role="button" tabindex="0" aria-label="Toggle Cutter 5" onclick="window.toggleComponent('c5','Cutter 5')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('c5','Cutter 5'); }"><div class="matrix-dot"></div>C5</div>
-            <div class="matrix-btn running" id="comp-c6" role="button" tabindex="0" aria-label="Toggle Cutter 6" onclick="window.toggleComponent('c6','Cutter 6')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('c6','Cutter 6'); }"><div class="matrix-dot"></div>C6</div>
-            <div class="matrix-btn running" id="comp-c7" role="button" tabindex="0" aria-label="Toggle Cutter 7" onclick="window.toggleComponent('c7','Cutter 7')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('c7','Cutter 7'); }"><div class="matrix-dot"></div>C7</div>
-            <div class="matrix-btn running" id="comp-c8" role="button" tabindex="0" aria-label="Toggle Cutter 8" onclick="window.toggleComponent('c8','Cutter 8')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('c8','Cutter 8'); }"><div class="matrix-dot"></div>C8</div>
-        </div>
-
-        <div class="matrix-section-title" data-i18n="belts">Transport Belts</div>
-        <div class="matrix-grid" style="grid-template-columns: repeat(2, 1fr);">
-            <div class="matrix-btn running" id="comp-bin"  role="button" tabindex="0" aria-label="Toggle Infeed Belt" onclick="window.toggleComponent('bin','comp_bin')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('bin','comp_bin'); }"><div class="matrix-dot"></div><span data-i18n="infeed">Infeed</span></div>
-            <div class="matrix-btn running" id="comp-bout" role="button" tabindex="0" aria-label="Toggle Outfeed Belt" onclick="window.toggleComponent('bout','comp_bout')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('bout','comp_bout'); }"><div class="matrix-dot"></div><span data-i18n="outfeed">Outfeed</span></div>
-            <div class="matrix-btn running" id="comp-bnug" role="button" tabindex="0" aria-label="Toggle Nuggets Belt" onclick="window.toggleComponent('bnug','comp_bnug')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('bnug','comp_bnug'); }"><div class="matrix-dot"></div><span data-i18n="nuggetBelt">Nuggets</span></div>
-            <div class="matrix-btn running" id="comp-bfil" role="button" tabindex="0" aria-label="Toggle Fillets Belt" onclick="window.toggleComponent('bfil','comp_bfil')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.toggleComponent('bfil','comp_bfil'); }"><div class="matrix-dot"></div><span data-i18n="filletBelt">Fillets</span></div>
-        </div>
-
-        <div id="faultDrawer" class="fault-drawer">
-            <h3 id="faultTitle" style="margin-top:0; font-size:1rem; color:var(--danger);">Disable Component</h3>
-            <label data-i18n="faultReason" for="faultReason">Fault Reason</label>
-            <select id="faultReason" style="margin-bottom:10px; width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--input-bg); color:var(--text);">
-                <option value="" data-i18n="selectReason">-- Select Reason --</option>
-                <option value="f_orifice" data-i18n="f_orifice">Orifice</option>
-                <option value="f_blocker" data-i18n="f_blocker">Blocker</option>
-                <option value="f_water" data-i18n="f_water">Water Line</option>
-                <option value="f_tracking" data-i18n="f_tracking">Belt Tracking</option>
-                <option value="f_broken" data-i18n="f_broken">Belt Broken</option>
-                <option value="f_motor" data-i18n="f_motor">Motor Failure</option>
-                <option value="f_jam" data-i18n="f_jam">Product Jam</option>
-                <option value="f_other" data-i18n="f_other">Other</option>
-            </select>
-            <label data-i18n="impactLevel" style="margin-top:5px;" for="faultSeverity">Impact Level</label>
-            <select id="faultSeverity" style="margin-bottom:10px; width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--input-bg); color:var(--text);">
-                <option value="degraded" data-i18n="impactDegraded">⚠️ Reduces Capacity (Degraded)</option>
-                <option value="down" data-i18n="impactDown">🔴 Stops Machine (Hard Down)</option>
-            </select>
-            <label data-i18n="notesOpt" for="faultNotes">Notes (Optional)</label>
-            <input type="text" id="faultNotes" placeholder="Describe the issue..." data-i18n-ph="notesOpt" style="margin-bottom:10px; width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); box-sizing:border-box;">
-            <div style="display:flex; gap:10px;">
-                <button class="modal-btn danger" onclick="window.confirmFault()" style="margin-top:0;" data-i18n="disable">DISABLE</button>
-                <button class="modal-btn secondary" onclick="window.cancelFault()" style="margin-top:0;" data-i18n="cancel">CANCEL</button>
-            </div>
-        </div>
-
-        <div id="reEnableDrawer" class="fault-drawer" style="border-color:var(--success);">
-            <h3 id="reEnableTitle" style="margin-top:0; font-size:1rem; color:var(--success);">Mark as Repaired?</h3>
-            <p style="font-size:0.8rem; color:var(--text); margin:0 0 10px;" data-i18n="confirmRepair">Confirm this component is back online before clearing its downtime.</p>
-            <button id="btnSwapSeverity" class="modal-btn" style="display:none; margin-top:0; margin-bottom:10px;">🔄 SWAP SEVERITY</button>
-            <div style="display:flex; gap:10px;">
-                <button class="modal-btn" onclick="window.confirmReEnable()" style="margin-top:0; background:var(--success);" data-i18n="backOnline">✅ BACK ONLINE</button>
-                <button class="modal-btn secondary" onclick="window.cancelReEnable()" style="margin-top:0;" data-i18n="cancel">CANCEL</button>
-            </div>
-        </div>
-
-        <input type="hidden" id="pendingCompId">
-        <input type="hidden" id="pendingCompName">
-        <button class="modal-btn secondary" onclick="window.closeMaintenance()" style="margin-top:15px;" data-i18n="close">CLOSE</button>
-    </div>
-</div>
-
-<div class="modal-overlay" id="supHistoryModal" style="display:none; z-index:230;">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0;" id="supHistoryTitle">📋 DSI 1 Ledger</h2>
-            <button aria-label="Close" class="btn-icon" onclick="window.closeSupHistory()" style="border:none; font-size:1.5rem;">×</button>
-        </div>
-        <div id="supHistoryList" style="display:block; max-height:65vh; overflow-y:auto; padding-right:5px;"></div>
-        <button class="modal-btn secondary" onclick="window.closeSupHistory()" style="margin-top:15px;">CLOSE</button>
-    </div>
-</div>
-
-<div class="modal-overlay" id="maintHistoryModal" style="display:none; z-index:225;">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0;">📋 Maintenance Logs</h2>
-            <button aria-label="Close" class="btn-icon" onclick="window.closeMaintHistory()" style="border:none; font-size:1.5rem;">×</button>
-        </div>
-        <div id="maintSummaryBox" style="display:none; margin-bottom:15px;"></div>
-        <div id="maintHistoryList" style="max-height:55vh; overflow-y:auto; display:flex; flex-direction:column; gap:10px;">
-            <div style="text-align:center; opacity:0.5; padding:20px; font-size:0.85rem;">Loading logs...</div>
-        </div>
-        <button class="modal-btn secondary" onclick="window.closeMaintHistory()" style="margin-top:15px;">BACK TO MATRIX</button>
-    </div>
-</div>
-
-<div class="modal-overlay" id="sosModal" style="display:none; z-index:200;">
-    <div class="modal" style="max-height:95vh; display:flex; flex-direction:column;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h2 style="color:var(--danger); margin:0;" data-i18n="dispatch">📻 Line Dispatch</h2>
-            <button aria-label="Close" onclick="window.closeSos()" style="background:none; border:none; font-size:1.5rem; color:var(--text); cursor:pointer;">✕</button>
-        </div>
-        <div class="chat-box" id="chatBox">
-            <div style="text-align:center; opacity:0.5; font-size:0.8rem; margin-top:auto;" data-i18n="radioOpen">Radio channel open...</div>
-        </div>
-        <div class="quick-tap-grid" id="quickTaps">
-            <button class="btn-quick" onclick="window.sendCommsMsg('ERR_WT')" data-i18n="weightOff">⚖️ WEIGHT OFF</button>
-            <button class="btn-quick" onclick="window.sendCommsMsg('ERR_MECH')" data-i18n="maintReq">🔧 MAINTENANCE REQ</button>
-        </div>
-        <div style="display:flex; gap:8px;">
-            <input type="text" id="chatInput" aria-label="Type message" placeholder="Type message..." style="flex:1; padding:10px;" data-i18n-ph="typeMsg" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();window.sendCustomComms();}">
-            <button class="modal-btn" style="width:auto; margin-top:0; padding:0 20px;" onclick="window.sendCustomComms()" data-i18n="send">SEND</button>
-        </div>
-    </div>
-</div>
-
-<!-- SOS FAB -->
-<div class="fab-sos" id="btnSos" role="button" tabindex="0" aria-label="Open SOS / Line Dispatch" onclick="window.openSos()" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.openSos(); }" style="display:none;">
-    🚨<div class="fab-badge" id="sosBadge" style="display:none;">0</div>
-</div>
-
-<!-- SUPERVISOR VIEW — renders first so God Mode stacks it above Operator -->
-<div class="container" id="supervisorDashboard" style="display:none; padding-bottom:90px;">
-    <div class="header">
-        <div style="display:flex; align-items:center;">
-            <div id="supStatusDot" class="status-dot status-online"></div>
-            <h1 id="dsiLineTitle" style="margin:0; font-size:1.35rem; font-weight:800; letter-spacing:-0.5px;">DSI Line <span style="font-size:0.78rem; color:var(--accent); vertical-align:middle;">(OEE VIEW)</span></h1>
-        </div>
-        <div class="header-btns">
-            <button class="lang-btn" id="langToggleBtnSup" aria-label="Toggle Language" onclick="window.toggleLanguage()">EN</button>
-            <button class="gear-btn btn-hidden" id="btnMetricsSup" aria-label="Process Metrics" onclick="window.openProcessMetrics()" style="color:var(--info);">🎛️</button>
-            <button class="gear-btn btn-hidden" id="btnYieldSup" aria-label="Yield Dashboard" onclick="window.openYield()" style="color:var(--success);">📊</button>
-            <button class="gear-btn btn-hidden" id="btnMaintSup" aria-label="Maintenance Matrix" onclick="window.openMaintenance()" style="color:var(--warning);">🔧</button>
-            <button class="gear-btn btn-hidden" id="btnAdminSup" aria-label="Command Center" onclick="window.openAdmin()" style="color:var(--accent);">👑</button>
-            <button class="gear-btn" aria-label="Settings" onclick="window.toggleSettings()">⚙️</button>
-        </div>
-    </div>
-    <div id="supCardsContainer" style="margin-top:14px;"></div>
-</div>
-
-<!-- OPERATOR VIEW — padding-bottom prevents stats bar from clipping history buttons -->
-<div class="container" id="appContent" style="display:none; filter:blur(5px); padding-bottom:90px;">
-    <div class="header">
-        <div style="display:flex; align-items:center;">
-            <div id="statusDot" class="status-dot" role="button" tabindex="0" aria-label="Reset Connection" onclick="window.jumpstartNetwork()" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.jumpstartNetwork(); }" title="Tap to reset connection"></div>
-            <h1 id="dsiLineTitleOp" class="brand-title" data-i18n="title">The Advantage</h1><span class="moon-icon">🌙</span>
-        </div>
-        <div class="header-btns">
-            <button class="lang-btn" id="langToggleBtnOp" aria-label="Toggle Language" onclick="window.toggleLanguage()">EN</button>
-            <button class="gear-btn btn-hidden" id="btnYieldOp" aria-label="Yield Dashboard" onclick="window.openYield()" style="color:var(--success);">📊</button>
-            <button class="gear-btn btn-hidden" id="btnAdmin" aria-label="Command Center" onclick="window.openAdmin()" style="color:var(--accent);">👑</button>
-            <button class="gear-btn" aria-label="Settings" onclick="window.toggleSettings()">⚙️</button>
-        </div>
-    </div>
-    <div class="machine-nav" id="machineNav"></div>
-    <div id="systemStatusContainer" class="system-status-container" style="margin-top:8px;">
-        <div id="statusBanner" class="system-banner banner-running" role="button" tabindex="0" aria-label="Open Maintenance Matrix" onclick="window.openMaintenance()" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.openMaintenance(); }">
-            <span id="bannerTitle">🟢 M1: RUNNING</span>
-            <span id="bannerSub" class="banner-subtext">All components active. Tap for Maintenance.</span>
-        </div>
+    <div class="status" id="status">
+      Redirecting in <span id="secs">5</span>s…
+      <button type="button" class="cancel" id="cancelBtn">Stay here</button>
     </div>
 
-    <div id="streamTestBanner" style="display:none; background:rgba(0,198,240,0.15); color:var(--perfect); padding:12px; border-radius:10px; text-align:center; font-weight:900; margin-bottom:12px; box-shadow:var(--shadow); cursor:pointer; border:2px solid var(--perfect); animation: pulseWarning 2s infinite;" role="button" tabindex="0" aria-label="Log Stream Test" onclick="window.openStreamTestModal()" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.openStreamTestModal(); }">
-        <div style="font-size:1.1rem; margin-bottom:4px;" data-i18n="streamReq">💧 STREAM TEST REQUIRED</div>
-        <div style="font-size:0.8rem; font-weight:normal; color:var(--text);" data-i18n="tapToLog">Tap here to log results</div>
+    <div class="tip">
+      <strong>Home Screen Tip:</strong> If you pinned this old version to your phone, delete the old icon and add <strong>dsi-pro-bcb5c.web.app</strong> to your Home Screen instead.
     </div>
 
-    <div class="info-bar">
-        <span id="displayConfig">Quad Lane • Lunch</span>
-        <div style="display:flex; align-items:center; gap:6px; background:var(--input-bg); padding:2px 10px; border-radius:20px; border:1px solid var(--border);">
-            <label for="mainBeltSpeed" style="font-size:0.75rem; font-weight:900; color:var(--text); opacity:0.6; margin:0; text-transform:none;">SPEED</label>
-            <input type="number" id="mainBeltSpeed" aria-label="Belt Speed" oninput="window.updateBeltSpeed(this.value)" style="width:45px; background:transparent; border:none; color:var(--info); font-weight:bold; font-size:0.95rem; text-align:center; padding:0; outline:none;" placeholder="--">
-        </div>
-        <span id="displayTarget">Target: --g</span>
+    <div class="footer">
+      Cliftworks &bull; Android Beta &amp; Inquiries:<br>
+      <a href="mailto:cliftonharalson@gmail.com">cliftonharalson@gmail.com</a>
     </div>
-    <div id="lanesContainer"></div>
-    <div class="history-section">
-        <h3 style="font-size:0.9rem; margin-bottom:10px; display:block; margin-top:0;" data-i18n="history">Shift History</h3>
-        <div id="historyCards" class="history-cards"></div>
-        <button class="btn-clear" onclick="window.saveToHistory()" style="background:var(--info); margin-top:6px;" data-i18n="saveCheck">SAVE CHECK</button>
-        <button class="btn-clear" onclick="window.clearHistory()" style="margin-top:6px;" data-i18n="clearTable">CLEAR TABLE</button>
-        <hr style="border:0; border-top:1px dashed var(--border); margin:15px 0;">
-        <button class="btn-clear" onclick="window.triggerGlobalShiftReset()" style="background:var(--card-bg); color:var(--danger); border:2px solid var(--danger); box-shadow:var(--shadow);" data-i18n="endShift">🏁 END SHIFT</button>
-    </div>
-</div>
+  </main>
 
-<!-- GLOBAL STATS BAR (fixed to bottom) -->
-<div class="stats-bar" id="globalStatsBar" style="display:none;">
-    <div class="stat-box">
-        <span class="stat-val"><span id="machAvg">--</span><span class="stat-delta" id="avgDelta"></span></span>
-        <span class="stat-lbl" data-i18n="lineAvg">LINE AVG</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-box">
-        <span class="stat-val" id="stdDev">--</span>
-        <span class="stat-lbl" data-i18n="lineSd">LINE SD</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-box">
-        <span class="stat-val" id="targetDisplay">--</span>
-        <span class="stat-lbl" data-i18n="target">TARGET</span>
-    </div>
-</div>
+  <script>
+    (function () {
+      const targetUrl = 'https://dsi-pro-bcb5c.web.app/';
+      const statusEl = document.getElementById('status');
+      const secsEl = document.getElementById('secs');
+      const cancelBtn = document.getElementById('cancelBtn');
 
-<div class="modal-overlay" id="streamTestModal" style="display:none; z-index:240;">
-    <div class="modal">
-        <h2 style="color:var(--perfect); margin-top:0;" data-i18n="stVerify">💧 Stream Test Verification</h2>
-        <p style="font-size:0.85rem; color:var(--text); margin-bottom:15px;" data-i18n="stPrompt">Inspect the cardboard cutout for all active lanes. Are the jet streams cutting cleanly?</p>
-        <div style="background:rgba(128,128,128,0.05); border:1px solid var(--border); border-radius:10px; padding:15px; text-align:center; margin-bottom:15px;">
-            <input type="file" accept="image/*" capture="environment" id="streamCameraInput" aria-label="Stream Camera Input" style="display:none;" onchange="window.handleStreamPhoto(event)">
-            <button class="modal-btn secondary" id="btnTakePhoto" onclick="document.getElementById('streamCameraInput').click()" style="margin-top:0; border:2px dashed var(--info); color:var(--info); background:transparent;" data-i18n="takePhoto">📸 Take Photo (Optional)</button>
-            <img id="streamPhotoPreview" alt="Stream Photo Preview" role="button" tabindex="0" aria-label="View Full Size Stream Photo" style="display:none; width:100%; max-height:200px; object-fit:contain; border-radius:8px; margin-top:10px; border:1px solid var(--border);" onclick="event.stopPropagation(); window.openFullSizePhoto(this.src)" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.openFullSizePhoto(this.src); }">
-        </div>
-        <button class="modal-btn" style="background:var(--success); margin-bottom:10px;" onclick="window.passStreamTest()" data-i18n="stPass">✅ ALL STREAMS VERIFIED</button>
-        <button class="modal-btn" style="background:var(--warning); color:black;" onclick="window.failStreamTest()" data-i18n="stFail">⚠️ LOG A FAILURE</button>
-        <button class="modal-btn secondary" onclick="window.closeStreamTestModal()" style="margin-top:15px;" data-i18n="cancel">CANCEL</button>
-    </div>
-</div>
+      // Actively flush legacy service workers and caches on this origin.
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations()
+          .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+          .catch(() => {});
+      }
+      if ('caches' in window) {
+        caches.keys()
+          .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+          .catch(() => {});
+      }
 
-<div id="photoViewerModal" role="button" tabindex="0" aria-label="Close photo viewer" style="display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,0,0.95); align-items:center; justify-content:center; cursor:pointer;" onclick="this.style.display='none'" onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='Escape') { event.preventDefault(); this.style.display='none'; }">
-    <img id="photoViewerImg" alt="Full Size Stream Photo" style="max-width:95vw; max-height:95vh; object-fit:contain;" onclick="event.stopPropagation()">
-    <button aria-label="Close photo viewer" style="position:absolute; top:20px; right:24px; color:white; font-size:2rem; font-weight:bold; background:none; border:none; cursor:pointer;" onclick="document.getElementById('photoViewerModal').style.display='none'; event.stopPropagation();">×</button>
-</div>
+      let remaining = 5;
+      const timer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(timer);
+          window.location.replace(targetUrl);
+        } else if (secsEl) {
+          secsEl.textContent = String(remaining);
+        }
+      }, 1000);
 
-<div class="modal-overlay" id="aboutModal" style="display:none; z-index:260;">
-    <div class="modal" style="max-height:85vh; display:flex; flex-direction:column;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="color:var(--accent); margin:0;" data-i18n="ourStory">📖 Our Story</h2>
-            <button aria-label="Close" onclick="document.getElementById('aboutModal').style.display='none'" style="background:none; border:none; font-size:1.5rem; color:var(--text); cursor:pointer;">✕</button>
-        </div>
-        <div style="overflow-y:auto; padding-right:10px; font-size:0.92rem; line-height:1.7; color:var(--text); opacity:0.9; flex:1;">
-            <div style="text-align:center; margin-bottom:20px;">
-                <img id="aboutLogo" src="logo.png" style="max-width:60%; max-height:100px; object-fit:contain;" alt="Advantage">
-            </div>
-            <h3 style="color:var(--perfect); margin-top:0;" data-i18n="missionTitle">Built by an Operator</h3>
-            <p id="fullMissionText" style="white-space:pre-wrap; margin:0;"></p>
-        </div>
-        <button class="modal-btn secondary" onclick="document.getElementById('aboutModal').style.display='none'" style="margin-top:15px;" data-i18n="close">CLOSE</button>
-    </div>
-</div>
-
-<div class="modal-overlay" id="helpModal" style="display:none; z-index:270;">
-    <div class="modal" style="max-height:85vh; display:flex; flex-direction:column;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="color:var(--info); margin:0;" data-i18n="systemGuideTitle">🧠 System Guide</h2>
-            <button aria-label="Close" onclick="window.closeHelp()" style="background:none; border:none; font-size:1.5rem; color:var(--text); cursor:pointer;">✕</button>
-        </div>
-        <div style="overflow-y:auto; padding-right:10px; font-size:0.9rem; line-height:1.6; color:var(--text); flex:1; display:flex; flex-direction:column; gap:10px;">
-
-            <details class="shift-folder" style="background:rgba(128,128,128,0.03);">
-                <summary class="shift-folder-header" data-i18n="helpDotTitle">🟢 Status Dot & Connection Reset</summary>
-                <div class="shift-folder-content" data-i18n="helpDotText">
-                    <strong>What it does:</strong> Shows your real-time connection status to the floor database.<br><br>
-                    <strong>Colors:</strong> 🟢 Green = live and syncing. 🔴 Red = offline or disconnected. 🟡 Yellow/pulsing = actively pushing data.<br><br>
-                    <strong>Tap to reset:</strong> If the dot is stuck red while you have Wi-Fi, tap it once. It will attempt a full radio reset — cutting and re-establishing the database connection. This fixes most dead-sync issues without reloading the app.
-                </div>
-            </details>
-
-            <details class="shift-folder" style="background:rgba(128,128,128,0.03);">
-                <summary class="shift-folder-header" data-i18n="helpPveTitle">⏱️ Predictive Velocity Engine (PVE)</summary>
-                <div class="shift-folder-content" data-i18n="helpPveText">
-                    <strong>What it does:</strong> Anticipates weight drift before it happens.<br><br>
-                    <strong>How it works:</strong> The system looks at your last 3 weight checks. It calculates the speed and direction of the weight change (velocity) to determine your "runway" time — how many minutes before the weight crosses the danger zone.<br><br>
-                    <strong>Why it triggers:</strong> If your lane is drifting fast and is predicted to cross the limit in under 15 minutes, the trend indicator turns red. Under 5 minutes, the tablet vibrates and shows "WEIGH NOW". A depleting bar shows how much runway you have left.
-                </div>
-            </details>
-
-            <details class="shift-folder" style="background:rgba(128,128,128,0.03);">
-                <summary class="shift-folder-header" data-i18n="helpAdaptTitle">🤖 SMART Adapt</summary>
-                <div class="shift-folder-content" data-i18n="helpAdaptText">
-                    <strong>What it does:</strong> Auto-tunes density instead of making you guess.<br><br>
-                    <strong>How it works:</strong> If you miss your target 2 times in a row, the lane enters SMART mode (blue tag). Instead of the default formula, it calculates a custom multiplier based on how that specific cutter is actually responding. It ignores swings over 15g (woody breast, double-stack) so bad data doesn't corrupt the formula.<br><br>
-                    <strong>Why it triggers:</strong> To get you back on target faster. It automatically turns off once the weight stabilizes within range twice in a row. If it fails 5 times, it shuts off and tells you to check the hardware.
-                </div>
-            </details>
-
-            <details class="shift-folder" style="background:rgba(128,128,128,0.03);">
-                <summary class="shift-folder-header" data-i18n="helpSnipeTitle">🎯 SMART-S (Snipe Override)</summary>
-                <div class="shift-folder-content" data-i18n="helpSnipeText">
-                    <strong>What it does:</strong> Reduces the department's total Standard Deviation (STD) across all machines.<br><br>
-                    <strong>How it works:</strong> The Supervisor Dashboard combines the last 5 checks from all machines. If the Global STD exceeds the ceiling (+1.5g leeway) OR one lane is a "Chronic Outlier" (averaging over 2.5g off the mean), the supervisor's tablet broadcasts a Snipe Override to that specific lane.<br><br>
-                    <strong>Why it triggers:</strong> Your lane card glows red with "🎯 FIX TO Xg". Once you hit that weight, it turns green with "LOCKED ON TARGET" and the density locks in place. The math is temporarily redirected away from the product target and toward the department grand mean to tighten the overall variance.
-                </div>
-            </details>
-
-            <details class="shift-folder" style="background:rgba(128,128,128,0.03);">
-                <summary class="shift-folder-header" data-i18n="helpMatrixTitle">🔧 Maintenance Matrix</summary>
-                <div class="shift-folder-content" data-i18n="helpMatrixText">
-                    <strong>What it does:</strong> Logs hardware faults and optimizes routing around broken cutters.<br><br>
-                    <strong>How it works:</strong> Tap a component to flag it as Degraded (reduced capacity) or Hard Down (stopped). The app logs the exact start time and records it in the OEE ledger. You can swap between severity levels without losing the downtime record.<br><br>
-                    <strong>Smart Route:</strong> If a waterjet cutter is degraded, tap 🧠 SMART ROUTE OPTIMIZATION to see the exact cutter-to-lane reassignment that keeps all 4 sub-lanes running with the remaining healthy cutters. Yellow cells = changed from baseline.
-                </div>
-            </details>
-
-            <details class="shift-folder" style="background:rgba(128,128,128,0.03);">
-                <summary class="shift-folder-header" data-i18n="helpYieldTitle">📊 Live Yield & Kerf Loss</summary>
-                <div class="shift-folder-content" data-i18n="helpYieldText">
-                    <strong>What it does:</strong> Calculates accurate meat recovery percentages from your EOS weights.<br><br>
-                    <strong>How it works:</strong> Enter your Fillets, Nuggets, and Trim weights. The system totals your Output, then multiplies by 1.03 to account for a 3% Kerf Loss — the physical meat vaporized by the 60,000 PSI waterjet stream. This matches what the company's EOS reports show.<br><br>
-                    <strong>Trim alert:</strong> If your Trim percentage exceeds 22%, it turns red. That is the CI management threshold. Broadcasting mid-shift sends the current percentages to the Line Dispatch channel so the whole team sees it instantly.
-                </div>
-            </details>
-
-            <details class="shift-folder" style="background:rgba(128,128,128,0.03);">
-                <summary class="shift-folder-header" data-i18n="helpStreamTitle">💧 Stream Test Compliance</summary>
-                <div class="shift-folder-content" data-i18n="helpStreamText">
-                    <strong>What it does:</strong> Tracks mandatory waterjet stream inspections during the shift.<br><br>
-                    <strong>When it fires:</strong> Three windows per night — 1:10 AM, 3:45 AM, and 5:45 AM. A banner appears and the tablet vibrates.<br><br>
-                    <strong>How to log it:</strong> Tap the banner, inspect the cardboard cutout for all active lanes, take a photo (optional), and tap Verified or Log Failure. The result is permanently stamped in the Supervisor Ledger with your name and time.
-                </div>
-            </details>
-
-        </div>
-        <button class="modal-btn secondary" onclick="window.closeHelp()" style="margin-top:15px;" data-i18n="close">CLOSE</button>
-    </div>
-</div>
-
-<script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js')
-                .then((reg) => console.log('Service Worker registered', reg))
-                .catch((err) => console.error('Service Worker failed', err));
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+          clearInterval(timer);
+          if (statusEl) statusEl.textContent = 'Auto-redirect paused.';
         });
-    }
-</script>
-
-<script type="module" src="utils.js"></script>
-<script type="module" src="portionBrain.js"></script>
-<script type="module" src="adminCenter.js"></script>
-<script type="module" src="shiftHistory.js"></script>
-<script type="module" src="operatorUI.js"></script>
-<script type="module" src="machineSettings.js"></script>
-<script type="module" src="app.js"></script>
-<script type="module" src="translations.js"></script>
-<script type="module" src="comms.js"></script>
-<script type="module" src="supervisor.js"></script>
-<script type="module" src="processMetrics.js"></script>
-<script type="module" src="yield.js"></script>
-<script type="module" src="downtime.js"></script>
-<div id="processMetricsModal" class="modal-overlay" style="display:none; align-items:center; justify-content:center;"></div>
-
-<!-- DEEP SCAN PROFILER MODAL -->
-<div class="modal-overlay" id="profilerModal" style="display:none; align-items:center; justify-content:center; z-index:250;">
-    <div class="modal">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="color:var(--info); margin:0;">🔍 Deep Scan Profiler</h2>
-            <button aria-label="Close" onclick="window.closeProfiler()" style="background:none; border:none; font-size:1.5rem; color:var(--text); cursor:pointer;">✕</button>
-        </div>
-
-        <div class="modal-opt" id="profilerToggleContainer" style="display:none;">
-            <label for="profilerConfig">Mode</label>
-            <select id="profilerConfig">
-                <option value="single">Single Lane Check</option>
-                <option value="dual">Dual Check (Combined Pair)</option>
-            </select>
-        </div>
-
-        <hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">
-
-        <div id="profilerGrid"></div>
-
-        <button class="modal-btn" style="background:var(--accent); margin-top:15px;" onclick="window.runDiagnostics()">RUN DIAGNOSTICS</button>
-
-        <div id="profilerOutput" style="margin-top:15px; padding:10px; background:rgba(0,0,0,0.2); border-radius:8px; border:1px solid var(--border); min-height:40px;"></div>
-    </div>
-</div>
-
-<script type="module" src="profiler.js"></script>
+      }
+    })();
+  </script>
 </body>
 </html>
